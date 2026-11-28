@@ -1,8 +1,11 @@
 /* Palomino marketing site, shared stylesheet.
    Single source of truth for the visual system. The direction comes from the
    app icon: a pencil drawing on cream drafting paper with a small technical
-   label. Paper and graphite, one palomino-tan accent, hairline rules instead
-   of boxes, Apple's system serif for display type, and no web fonts.
+   label. Paper and graphite, one palomino-tan accent, and hairline rules
+   instead of boxes. Type comes from the November 2026 ad campaign: Anton for
+   page titles and prices, Archivo Black for section heads, quotes, and the
+   wordmark, Familjen Grotesk for reading text, and IBM Plex Mono for labels.
+   The fonts are Latin subsets in /assets/fonts (SIL OFL, see OFL.txt there).
    Layers:
    1. Design tokens with light and dark theme sets.
    2. Universal core: reset, type, focus ring, shared nav and footer.
@@ -13,6 +16,12 @@
    Theme resolution: light tokens are the default, a prefers-color-scheme media
    query supplies dark, and an html[data-theme] attribute set by the in-page
    toggle wins over both. */
+
+@font-face { font-family: "Anton"; src: url("/assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo Black"; src: url("/assets/fonts/archivo-black-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; src: url("/assets/fonts/familjen-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; src: url("/assets/fonts/familjen-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
 
 /* 1. Design tokens */
 :root {
@@ -32,9 +41,10 @@
   --on-ink-button: #f4f0e8;
   --plate-shadow: 0 1px 0 rgba(40, 30, 15, 0.06), 0 28px 60px -24px rgba(50, 36, 18, 0.38), 0 10px 22px -12px rgba(50, 36, 18, 0.18);
   --shadow: var(--plate-shadow);
-  --serif: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --heavy: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --sans: "Familjen Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --page: 1200px;
   --gutter: 40px;
 }
@@ -103,14 +113,16 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   font-kerning: normal;
+  font-synthesis-weight: none;
 }
 h1, h2 {
-  font-family: var(--serif);
+  font-family: var(--heavy);
   font-weight: 400;
-  letter-spacing: -0.006em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
-h3 { font-family: var(--sans); font-weight: 600; letter-spacing: -0.005em; }
+h1 { font-family: var(--display); letter-spacing: 0; }
+h3 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.005em; }
 p { text-wrap: pretty; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
@@ -133,7 +145,7 @@ kbd {
   text-decoration: none; color: var(--text); margin-right: auto;
 }
 .site-nav .brand img { width: 28px; height: 28px; border-radius: 6px; display: block; }
-.wordmark { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; letter-spacing: -0.01em; }
+.wordmark { font-family: var(--heavy); font-size: 1.2rem; font-weight: 400; letter-spacing: -0.01em; }
 .wordmark .accent { display: none; }
 .site-nav .nav-links { display: flex; gap: 26px; }
 .site-nav .nav-links a {
@@ -189,12 +201,12 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 .marketing section { padding-top: 64px; padding-bottom: 64px; }
 .marketing header.hero { padding: 88px var(--gutter) 40px; }
 .marketing .hero h1 {
-  font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.04;
-  letter-spacing: -0.01em; max-width: 15em;
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.02;
+  letter-spacing: 0; max-width: 15em;
 }
 .marketing .hero h1 .accent { display: none; }
 .marketing .tagline {
-  font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.4;
+  font-family: var(--sans); font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.4;
   color: var(--muted); margin-top: 22px; max-width: 32em;
 }
 .marketing .pitch { max-width: 36em; margin-top: 20px; color: var(--text); }
@@ -213,7 +225,7 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 .marketing .req { margin-top: 12px; font-size: 0.84rem; color: var(--muted); max-width: 44em; }
 
 .marketing h2 {
-  font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.12;
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem); line-height: 1.1;
   margin-bottom: 28px; max-width: 18em;
 }
 .marketing .breadcrumb { margin-bottom: 36px; font-size: 0.84rem; color: var(--muted); }
@@ -272,7 +284,7 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 /* FAQ as a two-column index: question on the left, answer on the right. */
 .marketing .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 0; border-top: 1px solid var(--rule); }
 .marketing .faq h3 {
-  font-family: var(--serif); font-weight: 400; font-size: 1.15rem; line-height: 1.35; letter-spacing: 0;
+  font-family: var(--heavy); font-weight: 400; font-size: 1.02rem; line-height: 1.35; letter-spacing: 0;
   padding: 20px 48px 20px 0; border-bottom: 1px solid var(--rule);
 }
 .marketing .faq p { color: var(--muted); font-size: 0.95rem; padding: 21px 0 20px; border-bottom: 1px solid var(--rule); }
@@ -285,7 +297,7 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 .plan h3 { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
 .plan .price {
   display: block; margin: 6px 0 14px;
-  font-family: var(--serif); font-size: 2.6rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1.05;
+  font-family: var(--display); font-size: 3rem; font-weight: 400; letter-spacing: 0; line-height: 1;
 }
 .plan .price small { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); letter-spacing: 0; margin-left: 10px; }
 .plan p { color: var(--muted); font-size: 0.94rem; max-width: 26em; }
@@ -362,12 +374,12 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 .hero-ed .ed-crumb { grid-column: 1 / -1; margin-bottom: 28px; }
 .hero-ed h1 {
   grid-column: 1 / span 10;
-  font-size: clamp(2.6rem, 6vw, 5.1rem); line-height: 1.03; letter-spacing: -0.012em;
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem); line-height: 1.02; letter-spacing: 0;
 }
 .hero-ed .hero-copy { grid-column: 1 / span 6; margin-top: 36px; }
 .hero-ed .tagline {
   margin-top: 0;
-  font-family: var(--serif); font-size: clamp(1.2rem, 1.9vw, 1.42rem); line-height: 1.42; color: var(--text);
+  font-family: var(--sans); font-size: clamp(1.2rem, 1.9vw, 1.42rem); line-height: 1.42; color: var(--text);
 }
 .hero-ed .pitch { margin-top: 18px; color: var(--muted); max-width: 34em; }
 .hero-ed .hero-buy { grid-column: 9 / span 4; margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--rule); align-self: start; }
@@ -380,17 +392,17 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 .plate-wide figcaption { margin: 16px auto 0; max-width: calc(var(--page) - 2 * var(--gutter)); }
 
 /* Section with a heading column and a text column. */
-.ed-split > h2 { grid-column: 1 / span 4; font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin: 0; padding-top: 22px; }
+.ed-split > h2 { grid-column: 1 / span 4; font-size: clamp(1.4rem, 2.2vw, 1.8rem); margin: 0; padding-top: 22px; }
 .ed-split > .ed-body { grid-column: 6 / span 7; padding-top: 26px; }
 .ed-split > .ed-body { grid-row: 2 / span 2; }
 .ed-split > .ed-aside { grid-column: 1 / span 4; grid-row: 3; margin-top: 40px; align-self: start; }
-.pull blockquote p { font-family: var(--serif); font-size: 1.3rem; line-height: 1.38; letter-spacing: -0.005em; max-width: 14em; }
+.pull blockquote p { font-family: var(--heavy); font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.005em; max-width: 14em; }
 .pull blockquote p::before { content: "\201C"; margin-left: -0.45em; color: var(--accent-ink); }
 .pull blockquote p::after { content: "\201D"; }
 .pull figcaption { margin-top: 12px; font-size: 0.8rem; color: var(--faint); }
 .ed-body > p { margin-bottom: 18px; max-width: 36em; }
 .ed-body > p:last-child { margin-bottom: 0; }
-.ed-body .ed-large { font-family: var(--serif); font-size: clamp(1.25rem, 1.9vw, 1.5rem); line-height: 1.45; letter-spacing: -0.005em; }
+.ed-body .ed-large { font-family: var(--sans); font-size: clamp(1.25rem, 1.9vw, 1.5rem); line-height: 1.45; letter-spacing: -0.005em; }
 
 /* Darkroom band: the video, on a dark ground in either theme. */
 .darkroom {
@@ -419,7 +431,7 @@ html[data-theme="dark"] .darkroom { background: #0b0a09; border-top: 1px solid #
 .statement h2 { grid-column: 3 / span 8; max-width: none; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.03em; color: var(--faint); margin-bottom: 26px; font-weight: 400; }
 .statement .statement-lead {
   grid-column: 3 / span 8;
-  font-family: var(--serif); font-size: clamp(1.55rem, 2.8vw, 2.3rem); line-height: 1.3; letter-spacing: -0.012em;
+  font-family: var(--sans); font-size: clamp(1.45rem, 2.6vw, 2.1rem); line-height: 1.3; letter-spacing: -0.01em;
 }
 .statement .statement-follow { grid-column: 3 / span 6; margin-top: 28px; color: var(--muted); }
 
@@ -429,7 +441,7 @@ html[data-theme="dark"] .darkroom { background: #0b0a09; border-top: 1px solid #
   padding-left: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
 }
 .spread-bleed .spread-text { padding-top: 12px; }
-.spread-bleed .spread-text h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.spread-bleed .spread-text h2 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
 .spread-bleed .spread-text p { margin-bottom: 18px; }
 .spread-bleed .runin li { color: var(--text); }
 .spread-bleed .runin li:first-child { border-top: 0; padding-top: 0; }
@@ -449,7 +461,7 @@ html[data-theme="dark"] .darkroom { background: #0b0a09; border-top: 1px solid #
 .ed-index { grid-column: 1 / -1; margin-top: 8px; }
 .ed-index > div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; border-top: 1px solid var(--rule); padding: 22px 0 24px; }
 .ed-index > div:last-child { border-bottom: 1px solid var(--rule); }
-.ed-index h3 { grid-column: 1 / span 4; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.3; letter-spacing: -0.005em; }
+.ed-index h3 { grid-column: 1 / span 4; font-family: var(--heavy); font-weight: 400; font-size: 1.12rem; line-height: 1.3; letter-spacing: -0.005em; }
 .ed-index h3 a { text-decoration: underline; text-decoration-color: var(--faint); text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .ed-index h3 a:hover { color: var(--accent-ink); }
 .ed-index p { grid-column: 6 / span 7; color: var(--muted); max-width: 36em; }
@@ -479,11 +491,11 @@ html[data-theme="dark"] .darkroom { background: #0b0a09; border-top: 1px solid #
 .legal { line-height: 1.7; }
 .legal .wrap { max-width: 720px; }
 .legal header { padding: 72px 0 40px; }
-.legal h1 { font-size: 2.6rem; line-height: 1.1; }
+.legal h1 { font-size: 3rem; line-height: 1.05; }
 .legal .updated { color: var(--muted); font-size: 0.84rem; margin-top: 10px; font-family: var(--mono); }
-.legal .lede { font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; color: var(--text); margin: 28px 0 24px; }
+.legal .lede { font-family: var(--sans); font-size: 1.3rem; line-height: 1.45; color: var(--text); margin: 28px 0 24px; }
 .legal section { margin-bottom: 44px; padding-top: 20px; border-top: 1px solid var(--rule); }
-.legal h2 { font-size: 1.45rem; margin-bottom: 12px; }
+.legal h2 { font-size: 1.25rem; margin-bottom: 12px; }
 .legal p { color: var(--muted); margin-bottom: 12px; }
 .legal p:last-child { margin-bottom: 0; }
 .legal ul { color: var(--muted); padding-left: 1.2em; margin-bottom: 12px; }
@@ -512,9 +524,9 @@ html[data-theme="dark"] .darkroom { background: #0b0a09; border-top: 1px solid #
 .manual-sidebar a[aria-current="page"] { color: var(--text); border-left-color: var(--accent); }
 
 .manual-article { max-width: 44em; }
-.manual-article h1 { font-size: clamp(2rem, 3.8vw, 2.7rem); line-height: 1.08; margin-bottom: 10px; }
-.manual-article > .dek { font-family: var(--serif); color: var(--muted); font-size: 1.2rem; line-height: 1.45; margin-bottom: 36px; }
-.manual-article h2 { font-size: 1.55rem; margin: 48px 0 14px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.manual-article h1 { font-size: clamp(2.3rem, 4.4vw, 3.1rem); line-height: 1.04; margin-bottom: 10px; }
+.manual-article > .dek { font-family: var(--sans); color: var(--muted); font-size: 1.2rem; line-height: 1.45; margin-bottom: 36px; }
+.manual-article h2 { font-size: 1.3rem; margin: 48px 0 14px; padding-top: 18px; border-top: 1px solid var(--rule); }
 .manual-article h2:first-child { margin-top: 0; }
 .manual-article h3 { font-size: 1.02rem; margin: 28px 0 8px; }
 .manual-article p { color: var(--text); margin-bottom: 14px; }
@@ -676,7 +688,7 @@ html[data-theme="dark"] .darkroom { background: #0b0a09; border-top: 1px solid #
 .story-photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 46%; background: linear-gradient(to top, rgba(10, 9, 8, 0.72), rgba(10, 9, 8, 0)); }
 .story-caption { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 18px; max-width: 28ch; }
 .story-caption p {
-  margin: 0; font-family: var(--serif); font-size: clamp(1.05rem, 2.15vw, 1.7rem); line-height: 1.38;
+  margin: 0; font-family: var(--sans); font-size: clamp(1.05rem, 2.15vw, 1.7rem); line-height: 1.38;
   letter-spacing: -0.005em; color: #ebe6dc; text-wrap: pretty;
 }
 .story-scene.on-photo .story-caption { left: 5%; bottom: 8%; max-width: 34ch; }
@@ -727,10 +739,13 @@ html[data-theme="dark"] .darkroom { background: #0b0a09; border-top: 1px solid #
 .reviews:has(> .review:only-child) { grid-template-columns: minmax(0, 560px); }
 .review { margin: 0; }
 .review blockquote { margin: 0; }
-.review blockquote p { font-family: var(--serif); font-size: 1.05rem; line-height: 1.45; margin: 0; }
+.review blockquote p { font-family: var(--heavy); font-size: 0.98rem; line-height: 1.4; margin: 0; }
 .review blockquote p::before { content: "\201C"; color: var(--accent-ink); }
 .review blockquote p::after { content: "\201D"; }
 .review figcaption { margin-top: 8px; font-family: var(--mono); font-size: 0.74rem; color: var(--faint); letter-spacing: 0.02em; }
 .hero-review { margin-top: 20px; max-width: 34em; }
 .hero-review blockquote p { font-size: 0.98rem; }
 @media (max-width: 720px) { .reviews { grid-template-columns: 1fr; } }
+
+/* 10. The Black Friday bar (sale.js) names Georgia in its own styles. Use the display face instead. */
+body .sale-bar .sale-price { font-family: var(--display); letter-spacing: 0.01em; }
