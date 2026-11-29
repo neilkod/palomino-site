@@ -19,7 +19,7 @@
     document.head.appendChild(style);
 
     var store = document.querySelector(".js-appstore-link");
-    var link = store ? '<a class="js-appstore-link" href="' + store.getAttribute("href") + '">Get it on the Mac App Store</a>' : "";
+    var link = store ? '<a class="js-appstore-link" href="' + store.getAttribute("href") + '" target="_blank" rel="noopener" data-umami-event="appstore-click">Get it on the Mac App Store</a>' : "";
     var bar = document.createElement("div");
     bar.className = "sale-bar";
     bar.innerHTML =

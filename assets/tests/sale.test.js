@@ -54,7 +54,7 @@ assert.strictEqual(r.head.kids.length, 0);
 r = run("2026-11-26T08:00:00Z");
 assert.ok(onSale(r));
 assert.ok(/\$14\.99/.test(r.bodyKids[0].innerHTML));
-assert.ok(r.bodyKids[0].innerHTML.indexOf('class="js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12"') !== -1);
+assert.ok(r.bodyKids[0].innerHTML.indexOf('class="js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener"') !== -1);
 assert.strictEqual(r.head.kids.length, 1);
 assert.ok(/\.sale-bar\{/.test(r.head.kids[0].textContent));
 assert.strictEqual(r.prices[0].kids[0].className, "price-was");
