@@ -70,6 +70,7 @@ assertTagged(run("?utm_source=reddit&utm_campaign=wedding-kiss", "/weddings/"), 
 assertTagged(run("?utm_source=reddit&utm_campaign=Wedding-Blink", "/weddings/"), "reddit-wedding-blink");
 assertTagged(run("?utm_source=reddit&utm_campaign=wedding-sneakpeek", "/weddings/"), "reddit-wedding-sneakpeek");
 assertTagged(run("?utm_source=reddit&utm_campaign=BFCM", "/"), "reddit-bfcm");
+assertTagged(run("?utm_source=reddit&utm_medium=paid&utm_campaign=pm6", "/switching/"), "reddit-pm6");
 
 const session = memoryStorage();
 assertTagged(run("?utm_source=reddit&utm_campaign=sunday", "/weddings/", session), "reddit-sunday");

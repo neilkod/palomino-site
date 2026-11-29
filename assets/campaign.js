@@ -12,7 +12,8 @@
       "wedding-kiss": "reddit-wedding-kiss",
       "wedding-blink": "reddit-wedding-blink",
       "wedding-sneakpeek": "reddit-wedding-sneakpeek",
-      "bfcm": "reddit-bfcm"
+      "bfcm": "reddit-bfcm",
+      "pm6": "reddit-pm6"
     };
     var metaCampaigns = {
       "bfcm": "meta-bfcm",

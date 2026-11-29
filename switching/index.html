@@ -31,6 +31,8 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    { "@type": "Question", "name": "Will Photo Mechanic 6 keep working on my Mac?",
+      "acceptedAnswer": { "@type": "Answer", "text": "On an Apple silicon Mac, Camera Bits says Photo Mechanic 6 stops running with macOS 28, because it depends on Rosetta. On an Intel Mac it keeps running. Palomino runs natively on both." } },
     { "@type": "Question", "name": "Does Palomino write anything to my memory card?",
       "acceptedAnswer": { "@type": "Answer", "text": "No. Palomino detects a camera card and treats it as read-only. Your session is stored on your Mac and keyed to that card, so your progress is restored the next time you insert it. The sidecars are written during the copy, next to the copied files." } },
     { "@type": "Question", "name": "Do my ratings carry into Lightroom or Capture One?",
@@ -90,6 +92,12 @@
   <div class="badge-row"><a class="js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener" data-umami-event="appstore-click"><img class="appstore-badge" src="/assets/download-on-the-mac-app-store.svg" alt="Download Palomino on the Mac App Store" width="156" height="40"></a></div>
   <p class="req">Palomino runs on macOS 15 Sequoia or later, on both Apple silicon and Intel Macs.</p>
 </header>
+
+<section class="wrap" id="photo-mechanic-6-macos-28">
+  <h2>Photo Mechanic 6 and macOS 28</h2>
+  <p class="lead">Camera Bits has announced that Photo Mechanic 6 will stop running on Apple silicon Macs with macOS 28. Photo Mechanic 6 is built for Intel processors and runs on Apple silicon through Apple's Rosetta translation layer, and Apple has said macOS 27 is the last version with general support for Intel apps.</p>
+  <p class="prose">Camera Bits recommends moving to its current version of Photo Mechanic, which runs natively, and you can also stay on macOS 27 for a while. Their <a href="https://home.camerabits.com/photo-mechanic-6-on-mac-its-time-to-plan-ahead/" rel="noopener">notice for Photo Mechanic 6 users</a> has the details. If culling is the part of Photo Mechanic 6 you rely on most, Palomino runs natively on Apple silicon and on Intel Macs, costs a one-time <span class="js-pro-price">$29.99</span> for Pro, and keeps the keyboard workflow you already know. The rest of this page covers what carries over and what Palomino leaves to other tools.</p>
+</section>
 
 <section class="wrap">
   <h2>What carries over</h2>
@@ -185,6 +193,8 @@
 <section class="wrap">
   <h2>Frequently asked questions</h2>
   <div class="faq">
+    <h3>Will Photo Mechanic 6 keep working on my Mac?</h3>
+    <p>On an Apple silicon Mac, Camera Bits says Photo Mechanic 6 stops running with macOS 28, because it depends on Rosetta. On an Intel Mac it keeps running. Palomino runs natively on both.</p>
     <h3>Does Palomino write anything to my memory card?</h3>
     <p>No. Palomino detects a camera card and treats it as read-only. Your session is stored on your Mac and keyed to that card, so your progress is restored the next time you insert it. The sidecars are written during the copy, next to the copied files.</p>
     <h3>Do my ratings carry into Lightroom or Capture One?</h3>

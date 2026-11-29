@@ -68,7 +68,7 @@ Palomino reads Fujifilm RAF files directly using the embedded JPEG preview, whic
 
 ## For Photo Mechanic switchers
 
-Palomino covers the part of a Photo Mechanic workflow that carries over directly: cull before import, work from the keyboard, and write ratings to standard sidecar files. On a folder on a drive, ratings go to .xmp sidecars live as you work, the same as Photo Mechanic. On a camera card, Palomino writes nothing to the card; ratings are saved on your Mac while you cull, and the sidecars are written next to the copies when you copy your selects off the card. Details: [A Photo Mechanic alternative for the Mac](https://palomino-app.com/switching/).
+Palomino covers the part of a Photo Mechanic workflow that carries over directly: cull before import, work from the keyboard, and write ratings to standard sidecar files. On a folder on a drive, ratings go to .xmp sidecars live as you work, the same as Photo Mechanic. On a camera card, Palomino writes nothing to the card; ratings are saved on your Mac while you cull, and the sidecars are written next to the copies when you copy your selects off the card. Camera Bits has said Photo Mechanic 6 stops running on Apple silicon Macs with macOS 28, because it depends on Rosetta. Palomino runs natively on Apple silicon and on Intel Macs. Details: [A Photo Mechanic alternative for the Mac](https://palomino-app.com/switching/).
 
 ## Manual
 
