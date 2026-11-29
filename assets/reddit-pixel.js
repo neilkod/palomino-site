@@ -2,6 +2,10 @@
   var PIXEL_ID = "p2_1a6clx80eutzf";
   if (!PIXEL_ID) return;
   try {
+    // Visitors whose clock is set to a European time zone get no ad pixels, since the site asks no consent first.
+    var tz = "";
+    try { tz = window.Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    if (/^(Europe|Arctic)\/|^Atlantic\/(Azores|Madeira|Canary|Faroe|Reykjavik)$|^Asia\/(Nicosia|Famagusta)$/.test(tz)) return;
     // Only Reddit ad visitors and Reddit's own setup tool load the pixel, so organic visitors get no ad tracking.
     var storageKey = "palomino-reddit";
     var params = new URLSearchParams(window.location.search);

@@ -2,6 +2,10 @@
   var PIXEL_ID = "1594358832218153";
   if (!PIXEL_ID) return;
   try {
+    // Visitors whose clock is set to a European time zone get no ad pixels, since the site asks no consent first.
+    var tz = "";
+    try { tz = window.Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    if (/^(Europe|Arctic)\/|^Atlantic\/(Azores|Madeira|Canary|Faroe|Reykjavik)$|^Asia\/(Nicosia|Famagusta)$/.test(tz)) return;
     // The home page loads the Meta Pixel inline for every visitor. Elsewhere only Meta ad visitors load it, for the rest of the tab.
     var storageKey = "palomino-meta";
     var params = new URLSearchParams(window.location.search);

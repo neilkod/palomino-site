@@ -123,4 +123,14 @@ r = load(withId, "?utm_source=reddit");
 r.ctx.rdt = function () { throw new Error("blocked"); };
 assert.doesNotThrow(function () { r.links[0].fire("click"); });
 
+// Visitors in a European time zone never load the pixel, even from a Reddit ad.
+for (const zone of ["Europe/London", "Europe/Madrid", "Atlantic/Reykjavik", "Asia/Famagusta"]) {
+  const eu = load(withId, "?utm_source=reddit&utm_campaign=bfcm", undefined, { Intl: { DateTimeFormat: function () { return { resolvedOptions: function () { return { timeZone: zone }; } }; } } });
+  assert.strictEqual(eu.ctx.rdt, undefined, zone);
+  assert.strictEqual(eu.injected.length, 0, zone);
+}
+// Time zones outside Europe behave as before.
+const us = load(withId, "?utm_source=reddit", undefined, { Intl: { DateTimeFormat: function () { return { resolvedOptions: function () { return { timeZone: "America/Los_Angeles" }; } }; } } });
+assert.strictEqual(us.injected.length, 1);
+
 console.log("reddit-pixel.test.js: all assertions passed");

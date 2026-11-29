@@ -126,4 +126,19 @@ r = load(withId, "?utm_source=meta");
 r.ctx.fbq = function () { throw new Error("blocked"); };
 assert.doesNotThrow(function () { r.links[0].fire("click"); });
 
+// Visitors in a European time zone never load the pixel or track clicks, even from a Meta ad or with the home page's pixel present.
+for (const zone of ["Europe/London", "Europe/Berlin", "Atlantic/Canary", "Asia/Nicosia"]) {
+  r = load(withId, "?utm_source=meta", undefined, { Intl: { DateTimeFormat: function () { return { resolvedOptions: function () { return { timeZone: zone }; } }; } } });
+  assert.strictEqual(r.ctx.fbq, undefined, zone);
+  assert.strictEqual(r.injected.length, 0, zone);
+}
+const homeEurope = inlinePixel();
+homeEurope.Intl = { DateTimeFormat: function () { return { resolvedOptions: function () { return { timeZone: "Europe/Paris" }; } }; } };
+r = load(withId, "", undefined, homeEurope);
+r.links[0].fire("click");
+assert.strictEqual(clickCount(r.ctx), 0);
+// Time zones outside Europe behave as before.
+r = load(withId, "?utm_source=meta", undefined, { Intl: { DateTimeFormat: function () { return { resolvedOptions: function () { return { timeZone: "America/New_York" }; } }; } } });
+assert.strictEqual(r.injected.length, 1);
+
 console.log("meta-pixel.test.js: all assertions passed");
