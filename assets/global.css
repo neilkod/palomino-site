@@ -114,6 +114,7 @@ kbd {
 .site-nav .brand img { width: 28px; height: 28px; border-radius: 6px; display: block; }
 .wordmark { font-family: var(--heavy); font-size: 1.2rem; font-weight: 400; letter-spacing: -0.01em; }
 .wordmark .accent { display: none; }
+.site-nav .brand-desc { color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
 .site-nav .nav-links { display: flex; gap: 26px; }
 .site-nav .nav-links a {
   color: var(--muted); text-decoration: none; font-size: 0.875rem;
@@ -553,6 +554,7 @@ kbd {
   :root { --gutter: 20px; }
   body { font-size: 1rem; }
   .site-nav .nav-links { display: none; }
+  .site-nav .brand-desc { display: none; }
   .site-nav .nav-inner { gap: 16px; height: 56px; }
   .marketing section { padding-top: 48px; padding-bottom: 48px; }
   .marketing header.hero { padding: 56px var(--gutter) 28px; }
