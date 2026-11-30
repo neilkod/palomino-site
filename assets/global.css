@@ -749,3 +749,82 @@ html[data-theme="dark"] .darkroom { background: #0b0a09; border-top: 1px solid #
 
 /* 10. The Black Friday bar (sale.js) names Georgia in its own styles. Use the display face instead. */
 body .sale-bar .sale-price { font-family: var(--display); letter-spacing: 0.01em; }
+
+/* 11. Weddings page ground: a cool blue-gray with soft periwinkle blurs behind
+   the nav and hero, settling into a flat pale blue-gray for the rest of the
+   page. The neutrals and accent shift cooler on this page so text keeps at
+   least 4.5:1 contrast over the darkest part of the gradient. */
+body.page-weddings {
+  --wed-ground: #eef3f8;
+  --wed-top: #e2e9f2;
+  --wed-blur-1: rgba(176, 190, 219, 0.95);
+  --wed-blur-2: rgba(186, 198, 223, 0.9);
+  --wed-blur-3: rgba(198, 209, 229, 0.88);
+  --bg: var(--wed-ground);
+  --panel: #f6f9fc;
+  --panel-2: #e2e8f0;
+  --text: #161a22;
+  --muted: #4b5363;
+  --faint: #4b5363;
+  --accent: #33476e;
+  --accent-ink: #33476e;
+  --on-accent: #f6f9fc;
+  --border: #cfd8e4;
+  --rule: #cfd8e4;
+  --ink-button: #161a22;
+  --on-ink-button: #f6f9fc;
+  background:
+    radial-gradient(44% 38% at 16% 30%, var(--wed-blur-1), transparent 72%),
+    radial-gradient(40% 34% at 78% 22%, var(--wed-blur-2), transparent 74%),
+    radial-gradient(40% 26% at 46% 6%, var(--wed-blur-2), transparent 72%),
+    radial-gradient(42% 30% at 88% 62%, var(--wed-blur-3), transparent 72%),
+    radial-gradient(36% 26% at 10% 74%, var(--wed-blur-3), transparent 72%),
+    linear-gradient(to bottom, var(--wed-top), var(--wed-ground));
+  background-color: var(--wed-ground);
+  background-position: top center;
+  background-size: 100% 1150px;
+  background-repeat: no-repeat;
+}
+@media (max-width: 720px) {
+  body.page-weddings { background-size: 100% 900px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.page-weddings {
+    --wed-ground: #11151c;
+    --wed-top: #161c27;
+    --wed-blur-1: rgba(58, 74, 110, 0.62);
+    --wed-blur-2: rgba(48, 62, 94, 0.58);
+    --wed-blur-3: rgba(40, 52, 78, 0.55);
+    --panel: #161b24;
+    --panel-2: #1d2430;
+    --text: #e8ecf3;
+    --muted: #a7b0c0;
+    --faint: #9aa3b2;
+    --accent: #9fb3dc;
+    --accent-ink: #9fb3dc;
+    --on-accent: #11151c;
+    --border: #273040;
+    --rule: #273040;
+    --ink-button: #e8ecf3;
+    --on-ink-button: #11151c;
+  }
+}
+html[data-theme="dark"] body.page-weddings {
+  --wed-ground: #11151c;
+  --wed-top: #161c27;
+  --wed-blur-1: rgba(58, 74, 110, 0.62);
+  --wed-blur-2: rgba(48, 62, 94, 0.58);
+  --wed-blur-3: rgba(40, 52, 78, 0.55);
+  --panel: #161b24;
+  --panel-2: #1d2430;
+  --text: #e8ecf3;
+  --muted: #a7b0c0;
+  --faint: #9aa3b2;
+  --accent: #9fb3dc;
+  --accent-ink: #9fb3dc;
+  --on-accent: #11151c;
+  --border: #273040;
+  --rule: #273040;
+  --ink-button: #e8ecf3;
+  --on-ink-button: #11151c;
+}
