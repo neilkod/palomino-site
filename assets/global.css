@@ -738,3 +738,25 @@ body.page-weddings {
 @media (max-width: 720px) {
   body.page-weddings { background-size: 100% 900px; }
 }
+
+/* 12. Split hero (weddings): the headline, pitch, and button on the left and
+   the screen recording on the right, so the recording is on the first screen.
+   On a phone the recording follows the headline. The button comes before the
+   review so it stays on the first screen of a short laptop display. */
+.hero-ed.hero-split { padding-top: 64px; }
+.hero-ed.hero-split .ed-crumb { grid-column: 1 / span 6; grid-row: 1; }
+.hero-ed.hero-split h1 { grid-column: 1 / span 6; grid-row: 2; font-size: clamp(2.4rem, 4.2vw, 3.9rem); }
+.hero-ed.hero-split .hero-copy { grid-column: 1 / span 6; grid-row: 3; margin-top: 28px; }
+.hero-ed.hero-split .hero-buy { grid-column: 1 / span 6; grid-row: 4; margin-top: 28px; }
+.hero-ed.hero-split .hero-review { grid-column: 1 / span 6; grid-row: 5; margin-top: 28px; }
+.hero-ed.hero-split .hero-plate { grid-column: 7 / -1; grid-row: 1 / span 5; align-self: center; margin: 0; }
+.hero-plate .ratio-box { border-radius: 12px; overflow: hidden; box-shadow: var(--plate-shadow); }
+.hero-plate figcaption { margin-top: 14px; }
+@media (max-width: 720px) {
+  .hero-ed.hero-split { padding-top: 52px; }
+  .hero-ed.hero-split h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
+  .hero-ed.hero-split .hero-plate { margin: 28px calc(-1 * var(--gutter)) 0; }
+  .hero-plate .ratio-box { border-radius: 0; box-shadow: none; }
+  .hero-plate figcaption { padding: 0 var(--gutter); }
+  .hero-ed.hero-split .hero-copy { margin-top: 28px; }
+}
