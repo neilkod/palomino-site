@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141311">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f0e8">
+<meta name="theme-color" content="#f4f0e8">
 <title>Palomino: fast RAW photo culling for macOS</title>
 <meta name="description" content="Palomino is a fast RAW photo culling app for the Mac. Cull a wedding, sports, or event shoot in one sitting, then edit your selects in Lightroom or Capture One.">
 <link rel="canonical" href="https://palomino-app.com/">
@@ -24,7 +23,6 @@
 <meta name="twitter:title" content="Palomino: fast RAW photo culling for macOS">
 <meta name="twitter:description" content="Get through the whole card tonight and start tomorrow with your selects. Palomino culls your RAW shoot on the Mac, then hands the keepers to Lightroom or Capture One.">
 <meta name="twitter:image" content="https://palomino-app.com/assets/og-image.jpg">
-<script>(function(){try{var t=localStorage.getItem("palomino-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -210,10 +208,6 @@ fbq('track', 'PageView');
       <a href="#faq">FAQ</a>
     </div>
     <a class="btn-nav js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener" data-umami-event="appstore-click">Download</a>
-    <button class="theme-toggle js-theme-toggle" type="button" aria-label="Switch between light and dark theme">
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/></svg>
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-    </button>
   </div>
 </nav>
 
@@ -565,20 +559,6 @@ fbq('track', 'PageView');
     if (heroVideo && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
       var playing = heroVideo.play();
       if (playing && playing.catch) playing.catch(function () {});
-    }
-
-    var toggle = document.querySelector(".js-theme-toggle");
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        var doc = document.documentElement;
-        var current = doc.getAttribute("data-theme");
-        if (!current) {
-          current = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        }
-        var next = current === "light" ? "dark" : "light";
-        doc.setAttribute("data-theme", next);
-        try { localStorage.setItem("palomino-theme", next); } catch (e) {}
-      });
     }
 
     var video = document.querySelector(".js-video");

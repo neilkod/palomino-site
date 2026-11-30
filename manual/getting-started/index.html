@@ -13,7 +13,6 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script>(function(){try{var t=localStorage.getItem("palomino-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Palomino">
 <meta property="og:title" content="Getting started | Palomino manual">
@@ -50,10 +49,6 @@
   <div class="nav-inner">
     <a class="brand" href="/"><img src="/assets/app-icon.png" width="30" height="30" alt="Palomino app icon"><span class="wordmark">Palomino<span class="accent">.</span></span></a>
     <a class="btn-nav js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener" data-umami-event="appstore-click">Download</a>
-    <button class="theme-toggle js-theme-toggle" type="button" aria-label="Switch between light and dark theme">
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/></svg>
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-    </button>
   </div>
 </nav>
 
@@ -162,24 +157,6 @@
     <p>&copy; 2026 Neil Kodner. Palomino supports ARW, DNG, 3FR, NEF, CR3, RAF, ORF, FFF, HEIC, JPEG, and 20+ other formats.</p>
   </div>
 </footer>
-
-<script>
-  (function () {
-    var toggle = document.querySelector(".js-theme-toggle");
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        var doc = document.documentElement;
-        var current = doc.getAttribute("data-theme");
-        if (!current) {
-          current = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        }
-        var next = current === "light" ? "dark" : "light";
-        doc.setAttribute("data-theme", next);
-        try { localStorage.setItem("palomino-theme", next); } catch (e) {}
-      });
-    }
-  })();
-</script>
 
 <script src="/assets/sale.js"></script>
 <script src="/assets/campaign.js"></script>

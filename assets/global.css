@@ -7,15 +7,15 @@
    wordmark, Familjen Grotesk for reading text, and IBM Plex Mono for labels.
    The fonts are Latin subsets in /assets/fonts (SIL OFL, see OFL.txt there).
    Layers:
-   1. Design tokens with light and dark theme sets.
+   1. Design tokens, with a dark set used only by the manual.
    2. Universal core: reset, type, focus ring, shared nav and footer.
    3. Shared marketing components used by every marketing page.
    4. Editorial home and landing layouts (index.html, weddings).
    5. Legal layout under .legal (privacy.html).
    6. Manual layout under .manual (the /manual/ pages).
-   Theme resolution: light tokens are the default, a prefers-color-scheme media
-   query supplies dark, and an html[data-theme] attribute set by the in-page
-   toggle wins over both. */
+   Marketing and legal pages always use the light paper look. Manual pages
+   (body.manual) follow the visitor's system appearance through a
+   prefers-color-scheme query. There is no theme toggle. */
 
 @font-face { font-family: "Anton"; src: url("/assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Archivo Black"; src: url("/assets/fonts/archivo-black-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -49,7 +49,8 @@
   --gutter: 40px;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  html:has(body.manual) { color-scheme: dark; }
+  body.manual {
     color-scheme: dark;
     --bg: #141311;
     --panel: #1b1a17;
@@ -66,40 +67,6 @@
     --on-ink-button: #141311;
     --plate-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 70px -20px rgba(0, 0, 0, 0.7);
   }
-}
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #141311;
-  --panel: #1b1a17;
-  --panel-2: #22201c;
-  --text: #ebe6dc;
-  --muted: #a59d90;
-  --faint: #8c8579;
-  --accent: #d2a56f;
-  --accent-ink: #d9b384;
-  --on-accent: #1d160c;
-  --border: #2f2c27;
-  --rule: #2f2c27;
-  --ink-button: #ebe6dc;
-  --on-ink-button: #141311;
-  --plate-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 70px -20px rgba(0, 0, 0, 0.7);
-}
-html[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f4f0e8;
-  --panel: #faf7f1;
-  --panel-2: #ebe5d9;
-  --text: #1d1b18;
-  --muted: #6a6358;
-  --faint: #736b5f;
-  --accent: #8e6134;
-  --accent-ink: #8e6134;
-  --on-accent: #fbf7ef;
-  --border: #d9d1c3;
-  --rule: #d9d1c3;
-  --ink-button: #1d1b18;
-  --on-ink-button: #f4f0e8;
-  --plate-shadow: 0 1px 0 rgba(40, 30, 15, 0.06), 0 28px 60px -24px rgba(50, 36, 18, 0.38), 0 10px 22px -12px rgba(50, 36, 18, 0.18);
 }
 
 /* 2. Universal core */
@@ -158,23 +125,6 @@ kbd {
   padding: 7px 14px; border-radius: 5px; white-space: nowrap;
 }
 .btn-nav:hover { background: var(--accent); color: var(--on-accent); }
-.theme-toggle {
-  appearance: none; -webkit-appearance: none;
-  background: none; border: 0;
-  width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
-  color: var(--faint); cursor: pointer; flex-shrink: 0; margin-left: -8px;
-}
-.theme-toggle:hover { color: var(--text); }
-.theme-toggle svg { width: 16px; height: 16px; display: block; }
-.theme-toggle .sun { display: none; }
-@media (prefers-color-scheme: light) {
-  .theme-toggle .sun { display: block; }
-  .theme-toggle .moon { display: none; }
-}
-html[data-theme="light"] .theme-toggle .sun { display: block; }
-html[data-theme="light"] .theme-toggle .moon { display: none; }
-html[data-theme="dark"] .theme-toggle .sun { display: none; }
-html[data-theme="dark"] .theme-toggle .moon { display: block; }
 
 /* Footer: a rule and a line of small type. */
 .site-footer {
@@ -404,13 +354,11 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 .ed-body > p:last-child { margin-bottom: 0; }
 .ed-body .ed-large { font-family: var(--sans); font-size: clamp(1.25rem, 1.9vw, 1.5rem); line-height: 1.45; letter-spacing: -0.005em; }
 
-/* Darkroom band: the video, on a dark ground in either theme. */
+/* Darkroom band: the video, on a dark ground. */
 .darkroom {
   background: #121110; color: #ebe6dc; padding: 96px 0 88px; margin: 56px 0;
   --muted: #a59d90; --faint: #8c8579; --rule: #2f2c27; --text: #ebe6dc;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .darkroom { background: #0b0a09; border-top: 1px solid #262320; border-bottom: 1px solid #262320; } }
-html[data-theme="dark"] .darkroom { background: #0b0a09; border-top: 1px solid #262320; border-bottom: 1px solid #262320; }
 .darkroom h2 { grid-column: 1 / span 8; color: #ebe6dc; margin-bottom: 0; }
 .darkroom .darkroom-note { grid-column: 7 / span 6; color: #a59d90; align-self: end; font-size: 0.95rem; }
 .darkroom .video-frame { grid-column: 1 / -1; margin-top: 40px; }
@@ -787,44 +735,4 @@ body.page-weddings {
 }
 @media (max-width: 720px) {
   body.page-weddings { background-size: 100% 900px; }
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body.page-weddings {
-    --wed-ground: #11151c;
-    --wed-top: #161c27;
-    --wed-blur-1: rgba(58, 74, 110, 0.62);
-    --wed-blur-2: rgba(48, 62, 94, 0.58);
-    --wed-blur-3: rgba(40, 52, 78, 0.55);
-    --panel: #161b24;
-    --panel-2: #1d2430;
-    --text: #e8ecf3;
-    --muted: #a7b0c0;
-    --faint: #9aa3b2;
-    --accent: #9fb3dc;
-    --accent-ink: #9fb3dc;
-    --on-accent: #11151c;
-    --border: #273040;
-    --rule: #273040;
-    --ink-button: #e8ecf3;
-    --on-ink-button: #11151c;
-  }
-}
-html[data-theme="dark"] body.page-weddings {
-  --wed-ground: #11151c;
-  --wed-top: #161c27;
-  --wed-blur-1: rgba(58, 74, 110, 0.62);
-  --wed-blur-2: rgba(48, 62, 94, 0.58);
-  --wed-blur-3: rgba(40, 52, 78, 0.55);
-  --panel: #161b24;
-  --panel-2: #1d2430;
-  --text: #e8ecf3;
-  --muted: #a7b0c0;
-  --faint: #9aa3b2;
-  --accent: #9fb3dc;
-  --accent-ink: #9fb3dc;
-  --on-accent: #11151c;
-  --border: #273040;
-  --rule: #273040;
-  --ink-button: #e8ecf3;
-  --on-ink-button: #11151c;
 }
