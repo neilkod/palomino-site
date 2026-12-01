@@ -20,7 +20,8 @@
       "general": "meta-general",
       "wedding": "meta-wedding",
       "sports": "meta-sports",
-      "wildlife": "meta-wildlife"
+      "wildlife": "meta-wildlife",
+      "pm6": "meta-pm6"
     };
     var sources = {
       "reddit": { campaigns: redditCampaigns, fallback: "reddit-other" },

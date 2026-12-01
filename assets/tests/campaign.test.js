@@ -89,6 +89,7 @@ assertTagged(run("?utm_source=meta&utm_campaign=sunday", "/weddings/"), "meta-ot
 assertTagged(run("?utm_source=meta", "/hasselblad/"), "meta-other");
 assertTagged(run("?utm_source=meta&utm_campaign=__proto__", "/"), "meta-other");
 assertTagged(run("?utm_source=Meta&utm_campaign=BFCM", "/"), "meta-bfcm");
+assertTagged(run("?utm_source=meta&utm_medium=paid&utm_campaign=pm6", "/switching/"), "meta-pm6");
 assertTagged(run("?utm_source=meta&utm_campaign=general&fbclid=abc", "/"), "meta-general");
 assertTagged(run("?utm_source=meta&utm_campaign=wedding", "/weddings/"), "meta-wedding");
 assertTagged(run("?utm_source=meta&utm_campaign=sports", "/sports/"), "meta-sports");
