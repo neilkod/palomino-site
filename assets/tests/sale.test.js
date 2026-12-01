@@ -16,7 +16,7 @@ function makePrice(text) {
   };
 }
 
-function run(iso, search) {
+function run(iso, search, tz) {
   const bodyKids = [{ tag: "nav" }];
   const prices = [makePrice("$29.99"), makePrice("Free")];
   const inline = [{ textContent: "$29.99" }, { textContent: "$29.99" }, { textContent: "$19.99" }];
@@ -28,7 +28,10 @@ function run(iso, search) {
   const storeLink = { getAttribute: function () { return "https://apps.apple.com/us/app/palomino/id6779869483?mt=12"; } };
   const ctx = {
     Date: { UTC: Date.UTC, now: function () { return Date.parse(iso); } },
-    window: { location: { search: search || "" } },
+    window: {
+      location: { search: search || "" },
+      Intl: { DateTimeFormat: function () { return { resolvedOptions: function () { return { timeZone: tz || "" }; } }; } }
+    },
     document: {
       body: body,
       head: head,
@@ -50,10 +53,12 @@ assert.strictEqual(r.prices[0].kids[0].nodeValue, "$29.99");
 assert.deepStrictEqual(r.inline.map(function (e) { return e.textContent; }), ["$29.99", "$29.99", "$19.99"]);
 assert.strictEqual(r.head.kids.length, 0);
 
-// Thanksgiving midnight Pacific shows the banner and the sale price.
-r = run("2026-11-26T08:00:00Z");
+// Thanksgiving midnight Pacific shows the banner and the sale price to a visitor in the US.
+r = run("2026-11-26T08:00:00Z", "", "America/Los_Angeles");
 assert.ok(onSale(r));
 assert.ok(/\$14\.99/.test(r.bodyKids[0].innerHTML));
+assert.ok(r.bodyKids[0].innerHTML.indexOf("through December 2") !== -1);
+assert.ok(!/half|50%/i.test(r.bodyKids[0].innerHTML));
 assert.ok(r.bodyKids[0].innerHTML.indexOf('class="js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener"') !== -1);
 assert.strictEqual(r.head.kids.length, 1);
 assert.ok(/\.sale-bar\{/.test(r.head.kids[0].textContent));
@@ -64,11 +69,25 @@ assert.strictEqual(r.prices[0].kids[1].nodeValue, "$14.99");
 assert.deepStrictEqual(r.inline.map(function (e) { return e.textContent; }), ["$14.99", "$14.99", "$19.99"]);
 assert.strictEqual(r.prices[1].kids[0].nodeValue, "Free");
 
-// The last minute of December 1 Pacific is still on sale.
-assert.ok(onSale(run("2026-12-02T07:59:59Z")));
+// Outside the US the banner names no price, and price figures are labeled as US dollars.
+r = run("2026-12-01T20:00:00Z", "", "Pacific/Auckland");
+assert.ok(onSale(r));
+assert.ok(!/\$/.test(r.bodyKids[0].innerHTML.replace(/href="[^"]*"/, "")));
+assert.ok(r.bodyKids[0].innerHTML.indexOf("in your currency") !== -1);
+assert.ok(!/half|50%/i.test(r.bodyKids[0].innerHTML));
+assert.strictEqual(r.prices[0].kids[0].textContent, "US$29.99");
+assert.strictEqual(r.prices[0].kids[1].nodeValue, "US$14.99");
+assert.deepStrictEqual(r.inline.map(function (e) { return e.textContent; }), ["US$14.99", "US$14.99", "$19.99"]);
+// An unknown time zone is treated as outside the US, and the region parameter overrides the time zone.
+assert.ok(run("2026-12-01T20:00:00Z").bodyKids[0].innerHTML.indexOf("in your currency") !== -1);
+assert.ok(run("2026-12-01T20:00:00Z", "?sale-region=us", "Europe/Berlin").bodyKids[0].innerHTML.indexOf("<s>$29.99</s>") !== -1);
+assert.ok(run("2026-12-01T20:00:00Z", "?sale-region=row", "America/Chicago").bodyKids[0].innerHTML.indexOf("in your currency") !== -1);
 
-// December 2 Pacific is back to the regular price.
-r = run("2026-12-02T08:00:00Z");
+// The last minute of December 2 Pacific is still on sale.
+assert.ok(onSale(run("2026-12-03T07:59:59Z")));
+
+// December 3 Pacific is back to the regular price.
+r = run("2026-12-03T08:00:00Z");
 assert.ok(!onSale(r));
 assert.strictEqual(r.prices[0].kids[0].nodeValue, "$29.99");
 

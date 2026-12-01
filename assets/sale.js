@@ -1,10 +1,18 @@
 (function () {
   try {
     var START = Date.UTC(2026, 10, 26, 8);
-    var END = Date.UTC(2026, 11, 2, 8);
+    var END = Date.UTC(2026, 11, 3, 8);
     var now = Date.now();
     var preview = /[?&]sale-preview(=|&|$)/.test(window.location.search);
     if (!preview && (now < START || now >= END)) return;
+
+    var tz = "";
+    try { tz = window.Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    var region = (window.location.search.match(/[?&]sale-region=(us|row)/) || [])[1];
+    // Only the US storefront charges US dollars, so other visitors see the US price labeled as such and read their own price in the App Store.
+    var us = region ? region === "us" : /^America\/(New_York|Detroit|Kentucky\/|Indiana\/|Chicago|Menominee|North_Dakota\/|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Puerto_Rico)|^Pacific\/Honolulu$|^US\//.test(tz);
+    var sale = us ? "$14.99" : "US$14.99";
+    var full = us ? "$29.99" : "US$29.99";
 
     var style = document.createElement("style");
     style.textContent =
@@ -24,8 +32,10 @@
     bar.className = "sale-bar";
     bar.innerHTML =
       '<div class="sale-inner">' +
-      '<span class="sale-tag">Black Friday</span>' +
-      '<span>Palomino Pro is half price, <span class="sale-price">$14.99</span> instead of <s>$29.99</s>, through December 1.</span>' +
+      '<span class="sale-tag">Sale</span>' +
+      (us
+        ? '<span>Palomino Pro is <span class="sale-price">$14.99</span> instead of <s>$29.99</s> through December 2.</span>'
+        : '<span>Palomino Pro is on sale in every country through December 2. The Mac App Store shows the sale price in your currency.</span>') +
       link +
       "</div>";
     document.body.insertBefore(bar, document.body.firstChild);
@@ -35,13 +45,13 @@
       if (!first || first.nodeType !== 3 || first.nodeValue.trim() !== "$29.99") return;
       var was = document.createElement("s");
       was.className = "price-was";
-      was.textContent = "$29.99";
-      first.nodeValue = "$14.99";
+      was.textContent = full;
+      first.nodeValue = sale;
       el.insertBefore(was, first);
     });
 
     document.querySelectorAll(".js-pro-price").forEach(function (el) {
-      if (el.textContent.trim() === "$29.99") el.textContent = "$14.99";
+      if (el.textContent.trim() === "$29.99") el.textContent = sale;
     });
   } catch (e) {}
 })();
