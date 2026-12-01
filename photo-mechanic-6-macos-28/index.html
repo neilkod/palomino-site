@@ -61,7 +61,7 @@
 <script defer src="https://t.tonalphoto.com/recorder.js" data-host-url="https://t.tonalphoto.com" data-website-id="b1727501-e0f3-4ef8-a8a2-29378841b3a3"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="26a73dba-9ac5-44cd-be8c-510272a7539e"></script>
 </head>
-<body class="marketing">
+<body class="marketing pm6-guide">
 
 <nav class="site-nav" aria-label="Site">
   <div class="nav-inner">
@@ -73,49 +73,97 @@
   </div>
 </nav>
 
-<header class="hero wrap">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Palomino</a> <span aria-hidden="true">&rsaquo;</span> Photo Mechanic 6 and macOS 28</nav>
-  <h1>Photo Mechanic 6 stops working on Apple silicon with macOS 28<span class="accent">.</span></h1>
-  <p class="pitch">Camera Bits has announced the change. This page explains what is happening, when it is likely to happen, and the three ways forward, including staying with Photo Mechanic.</p>
-  <div class="badge-row"><a class="js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener" data-umami-event="appstore-click"><img class="appstore-badge" src="/assets/download-on-the-mac-app-store.svg" alt="Download Palomino on the Mac App Store" width="156" height="40"></a></div>
-  <p class="req">Palomino runs on macOS 15 Sequoia or later, on both Apple silicon and Intel Macs.</p>
+<header class="hero-ed pm6-hero">
+  <div class="ed-grid">
+    <nav class="breadcrumb ed-crumb" aria-label="Breadcrumb"><a href="/">Palomino</a> <span aria-hidden="true">&rsaquo;</span> Photo Mechanic 6 and macOS 28</nav>
+    <h1>Photo Mechanic 6 stops working on Apple silicon with macOS 28.</h1>
+    <div class="hero-copy">
+      <p class="tagline">If your Mac has an Apple silicon chip, Photo Mechanic 6 keeps working until you install macOS 28, and then it stops opening. On an Intel Mac it keeps working.</p>
+      <p class="pitch">Camera Bits announced the change in its <a href="https://home.camerabits.com/photo-mechanic-6-on-mac-its-time-to-plan-ahead/" rel="noopener">notice for Photo Mechanic 6 users</a>. This guide explains why it happens, when it is likely to happen, and the three ways forward, including staying with Photo Mechanic.</p>
+    </div>
+    <aside class="hero-buy pm6-check" aria-labelledby="pm6-check-title">
+      <h2 id="pm6-check-title">Does this affect my Mac?</h2>
+      <dl>
+        <div><dt>Apple silicon Mac</dt><dd>Works through macOS 27. Stops opening once you install macOS 28.</dd></div>
+        <div><dt>Intel Mac</dt><dd>Keeps working. macOS 26 Tahoe is the last version for Intel Macs, so they never get macOS 28.</dd></div>
+        <div><dt>A Mac bought after macOS 28 ships</dt><dd>Comes with macOS 28 or later, so Photo Mechanic 6 will not open on it.</dd></div>
+      </dl>
+    </aside>
+  </div>
+  <figure class="plate-wide pm6-burst">
+    <div class="ratio-box">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/assets/pm6-hockey-burst-phone.jpg" width="1206" height="759">
+        <img src="/assets/pm6-hockey-burst.jpg" width="2536" height="704" loading="lazy" alt="Six frames from one burst of a hockey player in a blue jersey skating in and shooting the puck past a goalie, shown from the knees down">
+      </picture>
+    </div>
+    <figcaption><strong>One shot on goal</strong> Six frames from a single burst, photographed by Neil. Palomino groups a burst like this into one stack, so you choose a keeper once instead of rating six frames.</figcaption>
+  </figure>
 </header>
 
-<section class="wrap">
-  <h2>What is changing</h2>
-  <p class="lead">Photo Mechanic 6 is built for Intel processors. On an Apple silicon Mac it runs through Rosetta, the layer Apple uses to translate Intel apps, and Apple has said macOS 27 is the last version with general support for Intel apps.</p>
-  <p class="prose">Camera Bits has told Photo Mechanic 6 users that the app will stop running on Apple silicon Macs with macOS 28, and that the legacy versions will not get a native update. Their <a href="https://home.camerabits.com/photo-mechanic-6-on-mac-its-time-to-plan-ahead/" rel="noopener">notice for Photo Mechanic 6 users</a> has the details. Since macOS 26.4, macOS also shows a warning when you open an app that will stop working once Rosetta support ends.</p>
-</section>
-
-<section class="wrap">
-  <h2>When it happens</h2>
-  <p class="lead">Apple usually releases a new version of macOS each September, so macOS 28 is likely to arrive around September 2027. Photo Mechanic 6 keeps working on your Mac until you install it.</p>
-  <p class="prose">Intel Macs are not affected. Photo Mechanic 6 runs natively on them, and Apple has said macOS 26 Tahoe is the last version for Intel Macs, so they will never install macOS 28. The deadline that catches most people is a new Mac. A Mac bought after macOS 28 ships comes with it installed, and Macs cannot go back to a macOS version older than the one they shipped with.</p>
-</section>
-
-<section class="wrap">
-  <h2>Your three options</h2>
-  <div class="features">
-    <div class="feature"><h3>Stay on macOS 27</h3><p>Stay on macOS 27 and keep using Photo Mechanic 6 as it is. This works until you need a newer macOS or buy a new Mac.</p></div>
-    <div class="feature"><h3>Move to the current Photo Mechanic</h3><p>Move to the current Photo Mechanic from Camera Bits, which runs natively on Apple silicon. It keeps everything Photo Mechanic does: ingest to two drives, IPTC captions and code replacement, FTP delivery, and contact sheets.</p></div>
-    <div class="feature"><h3>Switch to a culling app such as Palomino</h3><p>Switch if culling is the part of Photo Mechanic you rely on most. Palomino runs natively on Apple silicon, works from the keyboard, writes XMP sidecars as you rate, and costs <span class="js-pro-price">$29.99</span> once.</p></div>
+<section class="ed-grid ed-split pm6-change">
+  <h2>What is changing, and when</h2>
+  <div class="ed-body">
+    <p class="ed-large">Photo Mechanic 6 is built for Intel processors. On an Apple silicon Mac it runs through Rosetta, the layer Apple uses to translate Intel apps, and Apple has said macOS 27 is the last version with general support for Intel apps.</p>
+    <p>Camera Bits has said the legacy versions will not get a native update. Since macOS 26.4, macOS also warns you when you open an app that will stop working once Rosetta support ends.</p>
+    <ul class="runin pm6-triggers">
+      <li><h3>Installing macOS 28.</h3> Photo Mechanic 6 keeps working on your current Mac until you install macOS 28 on it.</li>
+      <li><h3>Moving to a new Mac.</h3> A Mac bought after macOS 28 ships comes with it installed, and Macs cannot go back to an older macOS than the one they shipped with.</li>
+    </ul>
+    <p class="pm6-estimate">Apple has not announced a date for macOS 28. It has released each new macOS in September, so the change is likely to arrive around September 2027. That date is an estimate.</p>
   </div>
 </section>
 
-<section class="wrap">
-  <h2>Who Palomino suits</h2>
-  <p class="lead">Palomino suits photographers who use Photo Mechanic 6 to get a card down to its keepers and then edit in Lightroom or Capture One. Wedding, event, sports and wildlife shooters who work that way can make the switch in an afternoon.</p>
-  <p class="prose">Palomino groups every burst and crowns the sharpest frame, measures sharpness at the subject's eye, paints a focus mask with Command-F, and jumps to the largest face at 300 percent when you press V. It does not stamp IPTC captions, back up to two drives at once, upload to FTP, or build contact sheets. If your workflow depends on those, the current Photo Mechanic is the better fit, and we would rather tell you that here.</p>
-  <p class="prose">The <a href="/switching/">switching guide</a> covers how ratings, renaming, and card handling carry over from Photo Mechanic.</p>
+<section class="ed-grid">
+  <div class="ed-head"><h2>Your three options</h2></div>
+  <p class="ed-intro">Each option suits a different way of working. The deciding question is how much of Photo Mechanic you use beyond culling.</p>
+  <div class="ed-index">
+    <div>
+      <h3>Stay on macOS 27</h3>
+      <p>This suits you if your current Mac does everything you need for now. Photo Mechanic 6 keeps working as it is, with nothing to buy, until you need a newer macOS or a new Mac.</p>
+    </div>
+    <div>
+      <h3>Move to the current Photo Mechanic</h3>
+      <p>This suits you if your workflow depends on Photo Mechanic beyond culling. The current version from Camera Bits runs natively on Apple silicon and keeps ingest to two drives at once, IPTC captions and code replacement, FTP delivery, and contact sheets.</p>
+    </div>
+    <div>
+      <h3>Switch to a culling app such as Palomino</h3>
+      <p>This suits you if you mainly use Photo Mechanic 6 to get a card down to its keepers before editing in Lightroom or Capture One. Palomino runs natively on Apple silicon and costs <span class="js-pro-price">$29.99</span> once. It does not ingest to two drives, stamp IPTC captions, upload to FTP, or build contact sheets.</p>
+    </div>
+  </div>
 </section>
 
-<section class="wrap">
-  <h2>Price</h2>
-  <p class="lead">Palomino is free to download and exports up to 50 photos per session, so you can try it on a real shoot first. Palomino Pro removes the limit for a one-time <span class="js-pro-price">$29.99</span> purchase. There is no subscription and no account.</p>
+<section class="darkroom pm6-app">
+  <div class="ed-grid">
+    <h2>Who Palomino suits</h2>
+    <p class="darkroom-lede">We built Palomino for the hour after a shoot, when thousands of RAW files are waiting on the card. Neil tested it on his own work, including a BMX jam in Cupertino that left 2,124 RAW files and 116 GB from a Sony A1 II. If Photo Mechanic 6 is the first app you open after a shoot, Palomino is meant to take that place on an Apple silicon Mac.</p>
+  </div>
+  <div class="spread-bleed">
+    <div class="spread-text">
+      <p>Palomino suits photographers who use Photo Mechanic 6 to get a card down to its keepers and then edit in Lightroom or Capture One. Wedding, event, sports and wildlife shooters who work that way can make the switch in an afternoon.</p>
+      <p>Palomino groups every burst and crowns the sharpest frame, measures sharpness at the subject's eye, paints a focus mask with Command-F, and jumps to the largest face at 300 percent when you press V. If your workflow depends on IPTC captions or backup to two drives at once, the current Photo Mechanic is the better fit, and we would rather tell you that here.</p>
+      <p>The <a href="/switching/">switching guide</a> covers how ratings, renaming, and card handling carry over from Photo Mechanic.</p>
+      <p>Palomino is free to download and exports up to 50 photos per session, so you can try it on a real shoot first. Palomino Pro removes the limit for a one-time <span class="js-pro-price">$29.99</span> purchase, with no subscription and no account.</p>
+      <div class="badge-row"><a class="js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener" data-umami-event="appstore-click"><img class="appstore-badge" src="/assets/download-on-the-mac-app-store.svg" loading="lazy" alt="Download Palomino on the Mac App Store" width="172" height="44"></a></div>
+      <p class="req">Palomino runs on macOS 15 Sequoia or later, on both Apple silicon and Intel Macs.</p>
+    </div>
+    <figure>
+      <div class="ratio-box">
+        <img src="/assets/screenshot-compare.jpg" width="2000" height="1250" loading="lazy" alt="Palomino compare view showing two burst frames of a guitarist playing on a riverside wall, with the reference frame on the left and the challenger on the right">
+      </div>
+      <figcaption><strong>Compare view</strong> The photographer holds one frame of a guitarist's burst as the reference on the left and steps through the rest of the burst on the right, looking for a sharper frame before keeping one.</figcaption>
+    </figure>
+  </div>
+  <div class="ed-grid">
+    <div class="reviews">
+      <figure class="review"><blockquote><p>Because it uses only the embedded JPEG preview, transitioning from one photo to the next is almost instantaneous.</p></blockquote><figcaption>Rulnacco, United States, Mac App Store review</figcaption></figure>
+      <figure class="review"><blockquote><p>It saves lots of valuable time, especially when on the field shooting wildlife.</p></blockquote><figcaption>María Cecilia Costa, Argentina, Mac App Store review</figcaption></figure>
+    </div>
+  </div>
 </section>
 
-<section class="wrap">
-  <h2>Frequently asked questions</h2>
+<section class="ed-grid">
+  <div class="ed-head"><h2>Frequently asked questions</h2></div>
   <div class="faq">
     <h3>When does Photo Mechanic 6 stop working?</h3>
     <p>Camera Bits says Photo Mechanic 6 stops running on Apple silicon Macs with macOS 28. Apple usually releases a new macOS each September, so that is likely around September 2027. It keeps working until you install macOS 28.</p>
@@ -128,12 +176,6 @@
     <h3>What does Palomino cost?</h3>
     <p>Palomino is free to download and exports up to 50 photos per session. Pro removes the export limit for a one-time <span class="js-pro-price">$29.99</span> purchase, with no subscription.</p>
   </div>
-</section>
-
-<section class="wrap" style="text-align:center;">
-  <h2>Try it on your next shoot</h2>
-  <p class="lead">Palomino is on the Mac App Store, free to download. Open your next shoot in it and see whether it covers what you use Photo Mechanic 6 for.</p>
-  <div class="badge-row"><a class="js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener" data-umami-event="appstore-click"><img class="appstore-badge" src="/assets/download-on-the-mac-app-store.svg" loading="lazy" alt="Download Palomino on the Mac App Store" width="156" height="40"></a></div>
 </section>
 
 <footer class="site-footer">
