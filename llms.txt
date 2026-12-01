@@ -94,6 +94,7 @@ Every page of the manual is listed below.
 - [Cull Hasselblad shoots fast on your Mac](https://palomino-app.com/hasselblad/): 3FR and FFF culling, and handing keepers to Phocus.
 - [Cull Fujifilm shoots fast, before Lightroom imports them](https://palomino-app.com/fuji/): RAF culling with your film simulation, on X series and GFX.
 - [A Photo Mechanic alternative for the Mac](https://palomino-app.com/switching/): what carries over, where ratings live, and why Palomino leaves your card alone.
+- [Photo Mechanic 6 on Apple silicon after macOS 28](https://palomino-app.com/photo-mechanic-6-macos-28/): what changes when macOS 28 ships, when that is likely, and the three options for Photo Mechanic 6 users.
 - [Privacy policy](https://palomino-app.com/privacy.html): what the app and the website do and do not collect.
 - [Palomino on Threads](https://www.threads.com/@palomino.photo): release notes and shots from people using the app.
 - [Palomino on Instagram](https://www.instagram.com/palomino.photo): release notes and shots from people using the app.
