@@ -745,11 +745,12 @@ body.page-weddings {
    review so it stays on the first screen of a short laptop display. */
 .hero-ed.hero-split { padding-top: 64px; }
 .hero-ed.hero-split .ed-crumb { grid-column: 1 / span 6; grid-row: 1; }
-.hero-ed.hero-split h1 { grid-column: 1 / span 6; grid-row: 2; font-size: clamp(2.4rem, 4.2vw, 3.9rem); }
-.hero-ed.hero-split .hero-copy { grid-column: 1 / span 6; grid-row: 3; margin-top: 28px; }
-.hero-ed.hero-split .hero-buy { grid-column: 1 / span 6; grid-row: 4; margin-top: 28px; }
-.hero-ed.hero-split .hero-review { grid-column: 1 / span 6; grid-row: 5; margin-top: 28px; }
-.hero-ed.hero-split .hero-plate { grid-column: 7 / -1; grid-row: 1 / span 5; align-self: center; margin: 0; }
+.hero-ed.hero-split .hero-kicker { grid-column: 1 / span 6; grid-row: 2; margin-bottom: 14px; font-size: 1.05rem; font-weight: 600; color: var(--text); }
+.hero-ed.hero-split h1 { grid-column: 1 / span 6; grid-row: 3; font-size: clamp(2.4rem, 4.2vw, 3.9rem); }
+.hero-ed.hero-split .hero-copy { grid-column: 1 / span 6; grid-row: 4; margin-top: 28px; }
+.hero-ed.hero-split .hero-buy { grid-column: 1 / span 6; grid-row: 5; margin-top: 28px; }
+.hero-ed.hero-split .hero-review { grid-column: 1 / span 6; grid-row: 6; margin-top: 28px; }
+.hero-ed.hero-split .hero-plate { grid-column: 7 / -1; grid-row: 1 / span 6; align-self: center; margin: 0; }
 /* The app window's own dark gray, so the box reads as the window until the first video frame paints. */
 .hero-plate .ratio-box { border-radius: 12px; overflow: hidden; box-shadow: var(--plate-shadow); background: #0e0e0e; }
 .hero-plate figcaption { margin-top: 14px; }
