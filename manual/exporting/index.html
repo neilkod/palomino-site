@@ -114,7 +114,7 @@
 
     <h2>Naming copied files</h2>
     <p>Export to Folder can rename each copy from a template you build in the sheet, so a delivery folder reads as a client job. The <strong>File names</strong> field sits under the destination folder. Leave it empty and the copies keep their original names, which is the default.</p>
-    <p>Type a template in the field, or use the <strong>Insert token</strong> menu to add tokens one at a time. A token is a name in square brackets that Palomino replaces for each photo, so <code>[Job]_[YYYYMMDD]_[####]</code> renders as <code>SmithWedding_20260614_0001</code>. Once the field has a template, a <strong>Job</strong> field, a <strong>Start number</strong> field, and a greyed <strong>Example</strong> line appear, and the example shows the exact name the first matching photo will get as you type. Any text that is not a token comes through as written, so separators like <code>_</code> and <code>-</code> stay in the name. Tokens are case-sensitive, so <code>[MM]</code> is the month and <code>[mm]</code> is the minute. When a photo has no value for a token, for example a lens that recorded no name, that part of the name is left empty.</p>
+    <p>Type a template in the field, or use the <strong>Insert token</strong> menu to add tokens one at a time. A token is a name in square brackets that Palomino replaces for each photo, so <code>[Job]_[YYYYMMDD]_[####]</code> renders as <code>SmithWedding_20260614_0001</code>. Once the field has a template, a <strong>Job</strong> field, a <strong>Start number</strong> field, and a greyed <strong>Example</strong> line appear, and the example shows the exact name the first matching photo will get as you type. Any text that is not a token comes through as written, so separators like <code>_</code> and <code>-</code> stay in the name. Tokens are case-sensitive, so <code>[MM]</code> is the month and <code>[mm]</code> is the minute. Text in square brackets that looks like a token but is not one, such as <code>[yy]</code> or <code>[Year]</code>, is marked in the field and in the Example line, and the Copy button stays off until you fix it or take the brackets out. Brackets around anything else, such as <code>[Smith Wedding]</code>, are kept as written. When a photo has no value for a token, for example a lens that recorded no name, that part of the name is left empty.</p>
 
     <div class="table-wrap">
       <table>
@@ -124,6 +124,7 @@
           <tr><td><code>[Original]</code></td><td>The original file's name, without its extension</td></tr>
           <tr><td><code>[####]</code></td><td>A zero-padded sequence number; the width follows the number of <code>#</code> characters, so <code>[####]</code> gives <code>0001</code></td></tr>
           <tr><td><code>[YYYY]</code></td><td>Capture year, for example <code>2026</code></td></tr>
+          <tr><td><code>[YY]</code></td><td>Capture year, two digits, for example <code>26</code></td></tr>
           <tr><td><code>[MM]</code></td><td>Capture month, for example <code>06</code></td></tr>
           <tr><td><code>[DD]</code></td><td>Capture day, for example <code>14</code></td></tr>
           <tr><td><code>[YYYYMMDD]</code></td><td>Capture date shorthand, for example <code>20260614</code></td></tr>
