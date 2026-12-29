@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E0D0B">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1425">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F6FB">
 <meta name="robots" content="index, follow">
 <title>Bursts and stacks | Palomino manual</title>
 <meta name="description" content="Burst grouping, keeper crowns, focus stacks, collapsing bursts in the grid, and the side-by-side compare view.">
 <link rel="canonical" href="https://palomino-app.com/manual/bursts-and-stacks/">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Palomino">
@@ -48,7 +49,13 @@
 
 <nav class="site-nav" aria-label="Site">
   <div class="nav-inner">
-    <a class="brand" href="/"><img src="/assets/app-icon.png" width="30" height="30" alt="Palomino app icon"><span class="wordmark">Palomino<span class="accent">.</span></span><span class="brand-desc">RAW photo culling for Mac</span></a>
+    <a class="brand" href="/" aria-label="Palomino home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/brand/palomino-white.svg">
+        <img class="brand-logo" src="/assets/brand/palomino.svg" width="1060" height="176" alt="Palomino">
+      </picture>
+      <span class="brand-desc">RAW photo culling for Mac</span>
+    </a>
     <a class="btn-nav js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener" data-umami-event="appstore-click">Download</a>
   </div>
 </nav>
@@ -96,14 +103,14 @@
     </div>
 
     <h2>The best frames in a burst</h2>
-    <p>Palomino marks the best frames in each burst with a small crown in the cell's footer strip below the thumbnail. It always crowns the best frame in the group, which Palomino judges by sharpness measured from the photo while it loads in the background. In a longer burst it can also crown up to four more frames, when they capture a visibly different moment from the best frame or come close enough in quality to be nearly indistinguishable from it. Hold the pointer over a crown to read "This frame is one of the best in its burst."</p>
+    <p>Palomino marks the best frames in each burst with a small crown in the cell's footer strip below the thumbnail. The highest score always earns a crown. Palomino starts with each frame's sharpness and lowers its score if it detects closed eyes. In a longer burst it can also crown up to four more frames, when they capture a visibly different moment from the best frame or come close enough in quality to be nearly indistinguishable from it. Hold the pointer over a crown to read "This frame is one of the best in its burst."</p>
 
     <figure class="figure">
       <img src="/assets/manual/crown-badge.jpg" width="1400" height="182" loading="lazy" alt="A burst shown as separate frames in the grid. The crown in the first cell's footer strip marks the best frame">
       <figcaption>A burst shown as separate frames in the grid. The crown marks the best frame.</figcaption>
     </figure>
 
-    <p>Short bursts of eight frames or fewer always show a single crown, so a quick sequence works the same way it always has. A frame where Palomino detects closed eyes ranks lower in the comparison, though it can still earn a crown if it remains among the best frames in the group.</p>
+    <p>Short bursts of eight frames or fewer always show a single crown, so a quick sequence works the same way it always has. A frame with closed eyes can still earn a crown if its score stays high enough.</p>
 
     <h3>Reading a burst in rank order</h3>
     <p>The filmstrip shows each burst in shooting order. To read a burst with its best frame first, click the rank order button at the trailing end of the filmstrip's head bar, or press <kbd>R</kbd>. Each burst then lays out its frames in the rank order Palomino measured, best first, while bursts keep their place among the other photos and the folder sort stays as it was. Frames that did not compete for the crown, such as a frame with no located eye in a burst measured at the eye, follow the ranked frames in shooting order. The arrow keys step through the strip in the order shown, and with <strong>Collapse Bursts</strong> on, a collapsed burst shows its rank 1 frame. Press <kbd>R</kbd> again to return to shooting order.</p>
@@ -118,17 +125,16 @@
     <p>A crown appears once a burst has at least two frames still in the folder and Palomino has measured at least one of them. On a large import the crowns may take a moment to show while that analysis runs. If you reject and remove members until a single frame is left, that frame shows no crown.</p>
 
     <h2>Seeing why a frame was crowned</h2>
-    <p>Click a crown to see a short popover explaining the rank in plain language, for example "Sharpest of 12 frames, measured at the eye. Both eyes open."</p>
+    <p>Click a crown to see a short popover explaining the rank in plain language, for example "Ranked 1st of 12 frames, with sharpness measured at the eye. Both eyes open."</p>
     <p>The info panel's <strong>Score</strong> section shows the same explanation with more room: the frame's rank among the others in its burst (for example "2 of 12"), a bar for Palomino's on-device aesthetics score, and the reason sentence. Press <kbd>I</kbd> to open the info panel if it is hidden. See <a href="/manual/viewing-and-filtering/">Viewing and Filtering</a> for what else the panel shows.</p>
     <p>The rank, the aesthetics score, and the reason sentence are all read-only. Nothing here changes which frame gets the crown: the crown is decided first, by the measurements described above, and the Score section only explains that decision after the fact.</p>
     <p>When Palomino has worked out, or you have set, the folder's genre, the reason sentence leads with the criteria that matter most for that kind of shoot: the eyes for a wedding, sharpness and the subject for wildlife or sports, focus and stacking for macro, light and exposure for landscape. See <a href="/manual/viewing-and-filtering/">Viewing and Filtering</a> for the genre chip and its popover.</p>
 
-    <h3>AI-written reasons</h3>
-    <p>On a Mac that can run Apple's on-device model, Palomino writes the reason sentence itself instead of assembling it from a fixed set of phrases. The wording reads more naturally and can mention more than one thing about a frame at once. It runs entirely on your Mac, and your photographs are never uploaded.</p>
-    <p>The sentence is checked before you see it. Palomino asks the model which measurements it used, and discards any sentence that refers to something the photo does not actually carry. When that happens, or when the model is unavailable, you get the measured wording instead. The rank and the crown never change either way.</p>
-    <p>Model-written reasons are part of Pro, with one exception: crowned frames get one for everyone, so you can see what the feature does on your own photographs. Every other frame gets the measured wording, with a link under it to upgrade.</p>
-    <p>On macOS 27, Palomino also shows the model the photograph itself, downsampled, so the reason can mention things no measurement captures: motion blur on a wing, a distracting highlight, rain on the lens. Those appear under their own heading, "Noticed in the photo", so you can always tell what Palomino measured apart from what the model saw. The photograph is passed to the model on your own Mac and is never uploaded. On earlier versions of macOS the sentence is written from the measurements alone.</p>
-    <p>Turn the feature off in Settings under Reasons if you prefer the measured wording everywhere. On a Mac without the on-device model, the setting is switched off and explains why.</p>
+    <h3>Local AI observations</h3>
+    <p>Palomino uses the current measurements to explain the score in the info panel and the crown popover. If closed eyes lowered a frame's score, the explanation says so. Choose Ignore Closed Eyes and the explanation updates with the rank.</p>
+    <p>On supported Macs running macOS 27 or later, Apple’s on-device model can suggest that the main subject is backlit or appears in silhouette. For this task the model sees only a preview of the selected photo. No data leaves your Mac for this analysis.</p>
+    <p>The suggestion appears under “Local AI observations” in the info panel. It can be wrong and never changes the score, the explanation, or the crown. If there’s no suggestion, the section stays hidden.</p>
+    <p>Everyone can see observations on crowned photos. Pro adds observations on other photos. To turn them off, open Settings, select General, and turn off “Show Local AI observations”.</p>
 
     <h2>Focus stacks</h2>
     <p>A focus stack is a burst where the photographer racked focus across the scene, producing a run of frames that are each sharp in a different part of the image rather than one shot with a single focus point. Photographers combine these frames afterward in a tool built for the job, such as Helicon Focus or Adobe Lightroom Classic, which merge the sharp regions from every frame into one image with everything in focus. Phocus for Mac does not merge focus stacks, so a stack bound for Phocus still needs Helicon Focus or Lightroom Classic for that step.</p>
@@ -149,7 +155,7 @@
     <p>A stack carries its own badge on its thumbnail, showing the frame's position and the stack size such as "2/5," with a different icon from the burst badge so the two are easy to tell apart. Once your shoot contains at least one stack, a <strong>Stacks</strong> filter chip appears next to <strong>Bursts</strong> in the filter bar. Click it to restrict navigation to stack members, the same way the <strong>Bursts</strong> chip does for ordinary bursts.</p>
 
     <h2>Copying a stack</h2>
-    <p>Turn on <strong>Keep stacks complete</strong> in the Export to Folder sheet to copy every frame of a stack whenever any one of its photos matches your filter. This keeps the whole run together for your merge tool even if you only picked one frame from the stack. The toggle is on by default and appears only once your shoot contains at least one stack. See <a href="/manual/exporting/">Copying Your Selects</a>.</p>
+    <p>Turn on <strong>Keep stacks complete</strong> in the Export to Folder sheet to copy every frame of a stack whenever any one of its photos matches your filter. This keeps the whole run together for your merge tool even if you only picked one frame from the stack. The toggle is on by default and appears only once your shoot contains at least one stack. It does not apply to the <strong>Selected</strong> chip, which copies only the photos you selected. See <a href="/manual/exporting/">Copying Your Selects</a>.</p>
 
     <h2>Collapsing bursts</h2>
     <p>When a shoot has many bursts, you can collapse each burst to a single thumbnail so the filmstrip and grid show one frame per burst instead of every frame. Open the <strong>View</strong> menu and choose <strong>Collapse Bursts</strong>. The same menu item then reads <strong>Expand Bursts</strong>, which turns the behavior back off. Collapsing starts off when you open a folder, so the full set shows until you turn it on.</p>

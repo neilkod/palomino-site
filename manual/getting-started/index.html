@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E0D0B">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1425">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F6FB">
 <meta name="robots" content="index, follow">
 <title>Getting started | Palomino manual</title>
 <meta name="description" content="What Palomino does, opening your first folder, culling from a card, and why previews load instantly.">
 <link rel="canonical" href="https://palomino-app.com/manual/getting-started/">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Palomino">
@@ -48,7 +49,13 @@
 
 <nav class="site-nav" aria-label="Site">
   <div class="nav-inner">
-    <a class="brand" href="/"><img src="/assets/app-icon.png" width="30" height="30" alt="Palomino app icon"><span class="wordmark">Palomino<span class="accent">.</span></span><span class="brand-desc">RAW photo culling for Mac</span></a>
+    <a class="brand" href="/" aria-label="Palomino home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/brand/palomino-white.svg">
+        <img class="brand-logo" src="/assets/brand/palomino.svg" width="1060" height="176" alt="Palomino">
+      </picture>
+      <span class="brand-desc">RAW photo culling for Mac</span>
+    </a>
     <a class="btn-nav js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener" data-umami-event="appstore-click">Download</a>
   </div>
 </nav>
@@ -77,6 +84,10 @@
       <img src="/assets/manual/window-at-a-glance.jpg" width="1400" height="875" loading="eager" alt="The Palomino window: the Folders sidebar on the left, the filmstrip of every frame beside it, the photo you are judging in the center, the info panel on the right, and the rating bar along the bottom">
       <figcaption>The Palomino window: the Folders sidebar on the left, the filmstrip of every frame beside it, the photo you are judging in the center, the info panel on the right, and the rating bar along the bottom.</figcaption>
     </figure>
+
+    <h2>Photo analysis on your Mac</h2>
+    <p>Palomino analyzes photos on your Mac using only local models. No data leaves your Mac for this analysis. Palomino never sends photos, metadata, or other data to an online AI service.</p>
+    <p>The first time you open Palomino, a notice explains how photo analysis works. If you already use Palomino, you’ll see it once after updating. Click Continue to dismiss it. This leaves your settings unchanged.</p>
 
     <h2>What Palomino does</h2>
     <ul>
@@ -120,7 +131,7 @@
     <p><strong>Counts.</strong> The number beside a row is the count of photos directly inside that folder. A folder with no photos of its own shows no number. If you open a folder with no photos, the main area says "No photos in" and the folder name.</p>
     <p><strong>Folders inside a sidebar folder.</strong> When you open a folder that sits inside a folder already in the sidebar, Palomino does not add a second row. It shows the folder under its parent and selects it. When you open a folder that holds folders already in the sidebar, it becomes the top-level row and the others show under it.</p>
     <p><strong>Cards and other removable volumes.</strong> A folder on a camera card or another removable volume shows in the sidebar only while that volume is connected. It is not saved in the list, so it is gone after you eject the volume. Folders on your Mac's drives and on network volumes stay until you remove them.</p>
-    <p><strong>Folders that are not connected.</strong> A folder on a drive that is not attached shows "(not connected)" beside its name. Attach the drive and click the row to reconnect it.</p>
+    <p><strong>Folders that are not connected.</strong> A folder on a drive that is not attached shows "Not connected" under its name. Attach the drive and click the row to reconnect it.</p>
     <p><strong>Row menu.</strong> Right-click a row for <strong>Reveal in Finder</strong>, <strong>Copy Path</strong>, and <strong>Clear Session Memory…</strong>. A top-level row also has <strong>Remove from Sidebar</strong>. Removing a row takes it out of the list only. The folder and its photos stay on disk as they were. If the folder you removed is open, Palomino closes it.</p>
     <p><strong>Show or hide the sidebar.</strong> Click the sidebar button in the toolbar, next to the window buttons. You can also press <kbd>⌃⌘S</kbd>, or choose <strong>View &gt; Hide Sidebar</strong> or <strong>View &gt; Show Sidebar</strong>. Drag the divider to change the width. Palomino remembers whether the sidebar is showing and how wide it is.</p>
 

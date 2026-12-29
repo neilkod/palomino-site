@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f0e8">
+<meta name="theme-color" content="#F3F6FB">
 <title>Palomino: fast RAW photo culling for macOS</title>
 <meta name="description" content="Palomino is a fast RAW photo culling app for the Mac. Cull a wedding, sports, or event shoot in one sitting, then edit your selects in Lightroom or Capture One.">
 <link rel="canonical" href="https://palomino-app.com/">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Palomino">
@@ -46,7 +47,7 @@
     "Prefetches the next photo in the background",
     "Keyboard-first rating, picks, color labels, and rejects",
     "Batch selection in the grid to rate, flag, or label several photos at once",
-    "Filters for picks, ratings, bursts, overexposed, underexposed, and out-of-focus photos",
+    "Filters for picks, ratings, bursts, clipped highlights, deep shadows, and soft focus",
     "Side-by-side Compare view with a reference pane",
     "Burst grouping with a best-of-burst suggestion",
     "Face detection with a closed-eye flag and face-priority zoom",
@@ -103,7 +104,7 @@
       "name": "Does Palomino pick my photos for me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Palomino leaves every pick to you. Background analysis flags overexposed, underexposed, soft, and closed-eye frames and suggests a keeper in each burst, and you accept or skip each suggestion with one key."
+        "text": "Palomino leaves every pick to you. Background analysis flags clipped highlights, deep shadows, soft focus, and closed eyes. Palomino suggests a keeper in each burst. You can accept or skip each suggestion with one key."
       }
     },
     {
@@ -178,6 +179,7 @@
 <link rel="stylesheet" href="/assets/global.css">
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3b5cef76a9524b47889d1e8b460025d5"}'></script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="uTE1NU+Vh1ZHJctpMlLtIQ" async></script>
+<script>if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add("is-phone");</script>
 <script defer src="https://t.tonalphoto.com/js/s.js" data-host-url="https://t.tonalphoto.com" data-website-id="b1727501-e0f3-4ef8-a8a2-29378841b3a3"></script>
 <script defer src="/assets/umami-recorder.js"></script>
 <script>
@@ -200,7 +202,10 @@ fbq('track', 'PageView');
 
 <nav class="site-nav" aria-label="Site">
   <div class="nav-inner">
-    <a class="brand" href="/"><img src="/assets/app-icon.png" width="30" height="30" alt="Palomino app icon"><span class="wordmark">Palomino<span class="accent">.</span></span><span class="brand-desc">RAW photo culling for Mac</span></a>
+    <a class="brand" href="/" aria-label="Palomino home">
+      <img class="brand-logo" src="/assets/brand/palomino.svg" width="1060" height="176" alt="Palomino">
+      <span class="brand-desc">RAW photo culling for Mac</span>
+    </a>
     <div class="nav-links">
       <a href="#speed">How it works</a>
       <a href="#pricing">Pricing</a>
@@ -211,6 +216,12 @@ fbq('track', 'PageView');
     <a class="btn-nav js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener" data-umami-event="appstore-click">Download</a>
   </div>
 </nav>
+
+<aside class="phone-note js-phone-note" aria-label="Palomino runs on the Mac">
+  <p>Palomino runs on the Mac. To try it, send this page to your Mac and download it there.</p>
+  <button type="button" class="btn-nav js-send-to-mac" data-umami-event="send-to-mac">Send this page to my Mac</button>
+  <p class="phone-note-status js-send-status" role="status" aria-live="polite"></p>
+</aside>
 
 <header class="hero-ed">
   <div class="ed-grid">
@@ -358,7 +369,7 @@ fbq('track', 'PageView');
   <div class="ed-grid">
     <h2>You still choose the keepers</h2>
     <p class="statement-lead">I think choosing which frames are yours belongs to the photographer, and the speed exists so that looking at every frame yourself stays practical on a shoot of several thousand. Palomino puts its effort into never making you wait, and every pick, rating, and reject is one you make.</p>
-    <p class="statement-follow">It still does the sorting that saves you effort. Background analysis flags overexposed, underexposed, soft, and closed-eye frames, and it groups bursts with a crown on the frame it would suggest. You can accept any of those hints with a keystroke or skip past them.</p>
+    <p class="statement-follow">It still does the sorting that saves you effort. Background analysis flags clipped highlights, deep shadows, soft focus, and closed eyes, and it groups bursts with a crown on the frame it would suggest. You can accept any of those hints with a keystroke or skip past them.</p>
   </div>
 </section>
 
@@ -371,7 +382,7 @@ fbq('track', 'PageView');
     </div>
     <figure>
       <div class="ratio-box">
-        <img src="assets/screenshot-compare.jpg" width="2000" height="1250" loading="lazy" alt="Palomino compare view showing two burst frames of a guitarist playing on a riverside wall, with the reference frame on the left and the challenger on the right">
+        <img src="assets/screenshot-compare.jpg" width="2000" height="1250" loading="lazy" alt="Palomino compare view showing two burst frames of a woman throwing at a county fair game booth, with the reference frame on the left and the challenger on the right">
       </div>
       <figcaption><strong>Compare view</strong> One pane holds your reference while you browse the rest of the burst in the other, and you can zoom, rate, pick, or promote the challenger without leaving the view.</figcaption>
     </figure>
@@ -462,7 +473,7 @@ fbq('track', 'PageView');
     </div>
     <div>
       <h3>Does Palomino pick my photos for me?</h3>
-      <p>Palomino leaves every pick to you. Background analysis flags overexposed, underexposed, soft, and closed-eye frames and suggests a keeper in each burst, and you accept or skip each suggestion with one key.</p>
+      <p>Palomino leaves every pick to you. Background analysis flags clipped highlights, deep shadows, soft focus, and closed eyes. Palomino suggests a keeper in each burst. You can accept or skip each suggestion with one key.</p>
     </div>
     <div>
       <h3>How long will a cull take?</h3>
@@ -550,6 +561,7 @@ fbq('track', 'PageView');
   </div>
 </footer>
 
+<script src="/assets/phone-note.js" defer></script>
 <script src="/assets/sale.js"></script>
 <script src="/assets/campaign.js"></script>
 <script src="/assets/story.js" defer></script>

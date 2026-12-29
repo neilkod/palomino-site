@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf8f5">
+<meta name="theme-color" content="#F3F6FB">
 <meta name="robots" content="index, follow">
 <title>A Photo Mechanic alternative for the Mac | Palomino</title>
 <meta name="description" content="A fast Mac culling app for photographers coming from Photo Mechanic. One-time $29.99, no subscription. Ratings go to standard XMP sidecars as you work.">
 <link rel="canonical" href="https://palomino-app.com/switching/">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Palomino">
@@ -72,7 +73,10 @@
 
 <nav class="site-nav" aria-label="Site">
   <div class="nav-inner">
-    <a class="brand" href="/"><img src="/assets/app-icon.png" width="30" height="30" alt="Palomino app icon"><span class="wordmark">Palomino<span class="accent">.</span></span><span class="brand-desc">RAW photo culling for Mac</span></a>
+    <a class="brand" href="/" aria-label="Palomino home">
+      <img class="brand-logo" src="/assets/brand/palomino.svg" width="1060" height="176" alt="Palomino">
+      <span class="brand-desc">RAW photo culling for Mac</span>
+    </a>
     <div class="nav-links">
       <a href="/manual/">Manual</a>
     </div>
@@ -161,7 +165,7 @@
     <div class="feature"><h3>Burst sequences are grouped</h3><p>Burst sequences are grouped automatically and ranked by sharpness, and the suggested keeper is marked with a crown. ⌘⇧X keeps that frame and rejects the rest of the burst.</p></div>
     <div class="feature"><h3>The focus mask</h3><p>Press ⌘F to paint a translucent green overlay over the areas of the photo that are in focus. The mask answers the question you would otherwise zoom in for: is the focus on the eye, or on the branch behind it? A sensitivity slider in Settings sets how strict the threshold is.</p></div>
     <div class="feature"><h3>Sharpness measured at the eye</h3><p>When Palomino ranks the frames in a burst, it locates the subject's eye and measures sharpness there instead of across the whole frame. This matters when autofocus lands on a rock beside an animal, because the frame that reads sharpest overall can be the one that missed the eye. Palomino locates eyes on people and on many animals, including dogs, cats, foxes, and deer. Birds and insects have no eye model available on macOS today, so those bursts are ranked by overall sharpness.</p></div>
-    <div class="feature"><h3>Soft, overexposed, and underexposed frames</h3><p>Soft, overexposed, and underexposed frames get a badge, and each becomes a filter chip you can click.</p></div>
+    <div class="feature"><h3>Quality hints</h3><p>Palomino shows badges for soft focus, clipped highlights, and deep shadows. Click the matching filter chip to review those photos.</p></div>
     <div class="feature"><h3>Press V to zoom</h3><p>Press V to zoom to the largest face at 300 percent, so checking focus and expressions takes one key. A badge marks frames where someone blinked.</p></div>
     <div class="feature"><h3>Compare view</h3><p>Compare view holds one frame as a reference while you move through the rest of a burst in the other pane.</p></div>
     <div class="feature"><h3>Session stats</h3><p>Session stats show your total time, your photos-per-minute rate, and how the ratings came out.</p></div>

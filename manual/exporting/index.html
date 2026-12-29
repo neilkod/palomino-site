@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E0D0B">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1425">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F6FB">
 <meta name="robots" content="index, follow">
 <title>Copying your selects | Palomino manual</title>
 <meta name="description" content="The Export to Folder sheet step by step: methods, file naming, XMP and Phocus sidecars, high-ISO split, presets, and the free copy limit.">
 <link rel="canonical" href="https://palomino-app.com/manual/exporting/">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Palomino">
@@ -48,7 +49,13 @@
 
 <nav class="site-nav" aria-label="Site">
   <div class="nav-inner">
-    <a class="brand" href="/"><img src="/assets/app-icon.png" width="30" height="30" alt="Palomino app icon"><span class="wordmark">Palomino<span class="accent">.</span></span><span class="brand-desc">RAW photo culling for Mac</span></a>
+    <a class="brand" href="/" aria-label="Palomino home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/brand/palomino-white.svg">
+        <img class="brand-logo" src="/assets/brand/palomino.svg" width="1060" height="176" alt="Palomino">
+      </picture>
+      <span class="brand-desc">RAW photo culling for Mac</span>
+    </a>
     <a class="btn-nav js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener" data-umami-event="appstore-click">Download</a>
   </div>
 </nav>
@@ -81,7 +88,7 @@
     <h2>The Export to Folder sheet step by step</h2>
     <ol>
       <li>Press <kbd>E</kbd> to open the Export to Folder sheet. You can also open it from the <strong>File</strong> menu or the <strong>Export to Folder</strong> button at the bottom of the info panel.</li>
-      <li>Choose what to copy using the filter chips at the top: <strong>Picked</strong>, <strong>Not Rejected</strong>, or a minimum star rating (★1 through ★5). <strong>Not Rejected</strong> works well for reject-first workflows where you reject what you don't want rather than actively picking keepers.</li>
+      <li>Choose what to copy using the chips at the top. If you opened the sheet while photos were selected, the first chip is <strong>Selected</strong> and it is already chosen. Otherwise choose <strong>Picked</strong>, <strong>Not Rejected</strong>, or a minimum star rating (★1 through ★5). <strong>Not Rejected</strong> works well for reject-first workflows where you reject what you don't want rather than actively picking keepers.</li>
       <li>Click <strong>Choose…</strong> next to Destination folder and pick where the copies should go.</li>
       <li>Choose a method if you want something other than a regular copy. See Methods below.</li>
       <li>Review the photo count next to the <strong>Copy</strong> button, which reflects your current filter selection.</li>
@@ -110,7 +117,9 @@
     <p>The first time you turn verification on, Palomino explains what the check does and asks you to confirm. The completion card reports how many files were verified. When any file fails the check, a card titled "Files failed verification" lists the affected files and stays on screen until you dismiss it. Verification confirms the delivered copy matches what Palomino read. It does not re-check the original file on your card.</p>
 
     <h2>What gets copied</h2>
-    <p>Copying follows your active filters. The rating or flag chips in the Export to Folder sheet decide which photos qualify, and any capture-day filter you set while culling narrows the set to that day. If you have filtered to one day, copying offers only that day's photos. Clear the day filter to copy the full shoot. The photo count next to the Copy button always reflects what will actually be copied.</p>
+    <p>Copying follows your active filters. The rating or flag chips in the Export to Folder sheet decide which photos qualify, unless you chose <strong>Selected</strong>, which copies exactly the photos you selected, rejected ones included. Any capture-day filter you set while culling narrows the set to that day. If you have filtered to one day, copying offers only that day's photos. Clear the day filter to copy the full shoot. The count by the Copy button shows how many photos qualify. If none qualify, the reason appears there too.</p>
+    <p>Stars and Pick flags are separate. If <strong>Picked</strong> is empty and the current photo is unflagged, choose <strong>Use Current Photo</strong> in Copy mode to review just that photo. This leaves the flag and your saved filter alone. Choose <strong>Back to Picked</strong> to undo the selection before copying.</p>
+    <p>The <strong>Selected</strong> chip appears only when photos are selected at the moment you open the sheet. A single photo you clicked in the grid or the filmstrip counts as a selection. Moving to another photo with the keyboard, changing a filter, or opening another folder ends it. Palomino takes a copy of that selection, so it holds even if the selection is cleared afterward. You can switch to any other chip and back to <strong>Selected</strong> while the sheet is open. <strong>Trash unrated photos after copying</strong> is switched off and unavailable while <strong>Selected</strong> is chosen. So is <strong>Keep stacks complete</strong>: <strong>Selected</strong> copies only the photos you selected, and the toggle is grayed out with a line saying so.</p>
 
     <h2>Naming copied files</h2>
     <p>Export to Folder can rename each copy from a template you build in the sheet, so a delivery folder reads as a client job. The <strong>File names</strong> field sits under the destination folder. Leave it empty and the copies keep their original names, which is the default.</p>
@@ -122,6 +131,7 @@
         <tbody>
           <tr><td><code>[Job]</code></td><td>The job name you type in the Job field</td></tr>
           <tr><td><code>[Original]</code></td><td>The original file's name, without its extension</td></tr>
+          <tr><td><code>[ShortName]</code></td><td>The camera's own file name for photos that came through Phocus Mobile: <code>B00004963FR1797204694.3FR</code> becomes <code>B0000496</code>. For every other file it is the same as <code>[Original]</code>. Only the copy gets the short name; the source file keeps its name</td></tr>
           <tr><td><code>[####]</code></td><td>A zero-padded sequence number; the width follows the number of <code>#</code> characters, so <code>[####]</code> gives <code>0001</code></td></tr>
           <tr><td><code>[YYYY]</code></td><td>Capture year, for example <code>2026</code></td></tr>
           <tr><td><code>[YY]</code></td><td>Capture year, two digits, for example <code>26</code></td></tr>
@@ -149,26 +159,34 @@
     </div>
 
     <p>The <strong>Job</strong> field fills the <code>[Job]</code> token and changes per gig while the template shape stays the same. The <strong>Start number</strong> field sets where the sequence begins, and it defaults to 1. Raise it to continue numbering across two cards of one job, so the second copy picks up where the first ended rather than restarting at <code>0001</code> and colliding in the folder. The sequence is assigned once across the whole copy in your current sort order, so a high-ISO split still numbers as one shoot: the separate high-ISO folder shows the gaps where those frames landed.</p>
-    <p>The rendered name drives the RAW, its JPEG companion, the <code>.xmp</code> sidecar, and any Phocus <code>.phos</code> sidecar together, so a renamed file and its sidecars stay one matched set on import into Lightroom, Capture One, or Phocus. When a template would give every photo the same name, for example one with no sequence, date, or time token, the sheet warns you before the files collide into numbered suffixes.</p>
+    <p>The rendered name drives the RAW, its JPEG companion, the <code>.xmp</code> sidecar, and any Phocus <code>.phos</code> sidecar together, so a renamed file and its sidecars stay one matched set on import into Lightroom, Capture One, or Phocus. When a template would give every photo the same name, for example one with no original name, short name, sequence or time token, the sheet warns you before the files collide into numbered suffixes.</p>
 
     <h2>When a file already exists</h2>
     <p>The <strong>If a file already exists</strong> row in the Export to Folder sheet decides what happens when the destination folder already holds a file with the same name as a photo being copied. A RAW and its JPEG companion count as one photo here, so the choice applies to both files together.</p>
     <p><strong>Keep both</strong> is the default. The new copy gets a numbered suffix, so <code>IMG_0001.3FR</code> lands as <code>IMG_0001_1.3FR</code> and the existing file stays as it was.</p>
     <p><strong>Skip</strong> leaves the photo out. The existing file stays as it was, nothing is copied for that photo, and the completion card reports how many photos were skipped. Under Move, a skipped photo stays in the source folder.</p>
-    <p><strong>Replace</strong> overwrites the existing file and its <code>.xmp</code> sidecar with the new copy. Palomino asks you to confirm before the copy starts, and the choice resets to Keep both the next time you open the sheet. Each file is written next to the old one first and swapped in only after it has landed, so a copy that fails partway leaves the old file in place. A Phocus <code>.phos</code> sidecar that Phocus has expanded with edits is kept, so check it if the replaced file is a different photo that happens to share the name. Replace is off while Move is selected.</p>
+    <p><strong>Replace</strong> overwrites the contents of matching files. Finder comments can stay with the replaced file. An incoming <code>.xmp</code> replaces one with the same name. If no XMP arrives, Palomino removes its own outdated XMP for a replaced photo. When you copy just the JPEG or HEIC from a RAW pair, Replace can update a previous Palomino XMP for the copy. The RAW and its sidecars stay untouched. Palomino asks you to confirm before the copy starts, and the choice resets to Keep both the next time you open the sheet. Each file is written next to the old one first and swapped in only after it has landed, so a copy that fails partway leaves the old file in place. A Phocus <code>.phos</code> sidecar that Phocus has expanded with edits is kept, so check it if the replaced file is a different photo that happens to share the name. Replace is off while Move is selected.</p>
     <p>Presets remember this choice.</p>
 
     <h2>Skipping photos you already copied</h2>
-    <p>Palomino records when a photo is copied to a folder and keeps that record with the session, so it survives closing the folder or re-inserting the card. Turn on <strong>Skip photos already copied</strong> in the sheet to leave those photos out of the next copy. The caption under the toggle shows how many of the selected photos it will leave out, the photo count next to the <strong>Copy</strong> button drops to match, and the completion card reports how many were skipped. Use it after a second pass through the same card to copy only the newly kept photos.</p>
+    <p>Turn on <strong>Skip photos already copied</strong> to copy just the new keepers from a second pass. Palomino remembers what you copied in this session, even if you reopen the folder, reinsert the card or change the destination. Copying only the JPEG or HEIC from a pair leaves its RAW available to copy later. Palomino doesn't track those copies, so this setting doesn't skip them.</p>
+    <p>If that setting leaves nothing to copy, choose <strong>Copy Again…</strong> at the bottom of the sheet. Check the destination and what will happen if names match before you confirm. This copies the selection once with skipping turned off. The setting stays on for your next export.</p>
+    <p>If you chose <strong>Skip</strong> under <strong>If a file already exists</strong>, <strong>Copy if Missing</strong> leaves matching filenames alone. Choose <strong>Keep both this time</strong> to give a new copy a numbered name when needed. Both options leave your saved settings alone.</p>
 
     <h2>RAW+JPEG pairs</h2>
-    <p>If your folder contains paired RAW+JPEG or RAW+HEIC files, an <strong>Include JPEG/HEIC companions</strong> toggle appears. It is on by default, which copies both the RAW and its companion, the right choice for Lightroom and Capture One, which stack pairs on import. Turn it off to copy RAW files only. The toggle is grayed out when none of the photos you are about to copy has a companion, for example when the filter selects only unpaired photos. Graying it out does not change your setting.</p>
+    <p>The <strong>File types</strong> rows in the sheet hold two checkboxes, <strong>RAW</strong> and <strong>JPEG/HEIC</strong>. Both are checked by default, which copies a RAW and its JPEG or HEIC together, the right choice for Lightroom and Capture One, which stack pairs on import.</p>
+    <ul>
+      <li>Uncheck <strong>JPEG/HEIC</strong> to copy RAW files only. A photo that is itself a JPEG or HEIC, with no RAW, is still copied.</li>
+      <li>Uncheck <strong>RAW</strong> to copy only the JPEG or HEIC of each pair. Photos with only a RAW file are skipped, and the count next to Copy shows what is left. With Include XMP sidecars on, Palomino writes a new XMP beside the copy using your stars, flags and color label. The original RAW and its edits stay in place. If a RAW with the same name or an editor’s XMP is already at the destination, Palomino leaves that sidecar path alone. The Phocus toggle is grayed out. With <strong>Move</strong>, only the JPEG or HEIC leaves the source folder, and the RAW stays where it is.</li>
+      <li>At least one box stays checked. Each box is grayed out, with a line naming the kind, when the copy holds no file of that kind.</li>
+    </ul>
+    <p>A preset saved before these boxes existed opens with <strong>RAW</strong> checked and <strong>JPEG/HEIC</strong> set to what its companions toggle was.</p>
 
     <h2>XMP sidecars travel with your copy</h2>
-    <p>By default, the <code>.xmp</code> sidecar for each copied photo is copied alongside it to the destination folder. This means your star ratings, color labels, and pick/reject flags arrive in Lightroom or Capture One intact, with no re-importing needed. To turn this off, go to <strong>Settings</strong> (<kbd>⌘,</kbd>) and disable <strong>Include XMP sidecars</strong>.</p>
+    <p>By default, Palomino includes available <code>.xmp</code> sidecars for RAW files and standalone JPEG or HEIC photos. If a standalone JPEG or HEIC has ratings, flags or a color label in the session but no XMP file, Palomino creates one beside the copy. It leaves existing editor sidecars in place in this case. A pick does not add a star. Which flags you see depends on your editor. To turn this off, switch off <strong>Include XMP sidecars</strong> in the sheet or in <strong>Settings</strong> (<kbd>⌘,</kbd>). Both places change the same setting. If the folder has a genre, it is added to each sidecar as a standard XMP keyword, such as Landscape. Keywords already in a sidecar stay as they are.</p>
 
     <h2>Sending ratings to Phocus</h2>
-    <p>If you shoot Hasselblad and finish in Phocus, Palomino can carry your star ratings across. When your copy contains Hasselblad RAW, the Export to Folder sheet shows a <strong>Write Phocus sidecars</strong> toggle. The same setting lives in <strong>Settings</strong> (<kbd>⌘,</kbd>) as <strong>Include Phocus sidecars</strong>, and it is off by default.</p>
+    <p>If you shoot Hasselblad and finish in Phocus, Palomino can carry your star ratings across. The Export to Folder sheet always shows an <strong>Include Phocus sidecars</strong> toggle. It is grayed out, with a line saying why, when the copy has no Hasselblad 3FR files to write sidecars for. The same setting lives in <strong>Settings</strong> (<kbd>⌘,</kbd>), and it is off by default.</p>
     <p>With it on, copying a Hasselblad <code>.3fr</code> file also writes a Phocus <code>.phos</code> sidecar next to the copy, so the star rating and color label appear when you open the file in Phocus. Every copied <code>.3fr</code> that is not rejected gets a sidecar, including unrated files. Color labels need Phocus 4.2.1 or later to display. An older version of Phocus keeps the label in the sidecar and displays it once you update. Phocus supports green, yellow, and red labels and treats them as approval status, where green means approved and red means rejected, so a red Palomino label reads as rejected there. Blue and purple labels have no Phocus equivalent and are written without a label. A yellow label looks the same as an untagged photo in Phocus, because yellow is what Phocus shows for any photo without a label. Picks and rejects have no Phocus equivalent and are not written.</p>
     <p>Palomino leaves a sidecar alone once Phocus has edited it. A sidecar that still holds only Palomino's own values is updated the next time you copy, so a changed rating or label reaches Phocus.</p>
     <p>This applies to 3FR files. A Hasselblad FFF file stores its rating inside the file, and Phocus writes no sidecar for it, so Palomino cannot copy a rating for an FFF without changing your RAW, and it does not do that. When your copy includes a rated FFF, the Export to Folder sheet shows a note. To avoid this, rate the 3FR files in Palomino before converting them to FFF in Phocus, which carries the rating across into the new FFF.</p>
@@ -193,13 +211,14 @@
 
     <h2>The sheet remembers your last settings</h2>
     <p>The Export to Folder sheet reopens the way you left it. The filter chips, the destination folder, and the high-ISO split keep their last values across copies and across app launches, so a repeat copy to the same folder needs nothing beyond pressing <kbd>E</kbd> and clicking <strong>Copy</strong>.</p>
+    <p><strong>Selected</strong> is not remembered. It exists only while photos are selected or a photo is clicked in the grid or the filmstrip, and the next sheet without a selection starts on the last other chip you used. A saved preset never stores <strong>Selected</strong> either.</p>
     <p>The one exception is <strong>Trash unrated photos after copying</strong>, which turns itself off every time the sheet opens. Deleting files stays a deliberate choice each time.</p>
     <p>If the remembered folder has been deleted, pressing <strong>Copy</strong> opens a panel in the closest folder that still exists. The panel has the missing folder's name filled in and says the folder no longer exists. Click <strong>Create</strong> to make the folder, use it as the destination, and continue the copy. Palomino remembers the new folder for next time. Click <strong>Cancel</strong> to leave the sheet as it was.</p>
     <p>If the drive that holds the remembered folder is disconnected, such as an unplugged external drive, the copy stops with a message asking you to choose the folder again. Your saved presets are separate and unaffected; when your current settings match a preset, that preset lights up.</p>
 
     <h2>Saving copy presets</h2>
     <p>If you copy the same way each time, save your settings as a named preset and apply them with one click. Set up the Export to Folder sheet the way you want it, then click <strong>Save as preset</strong> at the right of the <strong>Preset</strong> row at the top of the sheet. Palomino asks for a name and saves the current settings under it.</p>
-    <p>A preset stores your filter choice, destination folder, file-name template, job name, start number, Include JPEG/HEIC companions setting, the Keep stacks complete setting, high-ISO split and threshold, the Verify copied files setting, the If a file already exists choice, and the XMP and Phocus sidecar options. The <strong>Trash unrated photos after copying</strong> option is left out on purpose, so applying a preset never turns that delete on.</p>
+    <p>A preset stores your filter choice, destination folder, file-name template, job name, start number, RAW and JPEG/HEIC settings, the Keep stacks complete setting, high-ISO split and threshold, the Verify copied files setting, the If a file already exists choice, and the XMP and Phocus sidecar options. The <strong>Trash unrated photos after copying</strong> option is left out on purpose, so applying a preset never turns that delete on.</p>
     <p>Saved presets appear as buttons in the <strong>Preset</strong> row. Click one to apply its settings to the current copy. The button highlights while the sheet still matches that preset, so you can see which one is active. To remove a preset, select it and click <strong>Delete</strong> in the same row.</p>
     <p>If you save a preset with the name of one that already exists, Palomino asks "Replace preset?" before it overwrites the older settings. Click <strong>Replace</strong> to update the preset, or <strong>Cancel</strong> to keep both and save under a different name.</p>
     <p>Presets are shared across every folder you open, so a preset you save on one shoot is ready on the next.</p>

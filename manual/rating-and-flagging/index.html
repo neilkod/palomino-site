@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E0D0B">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1425">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F6FB">
 <meta name="robots" content="index, follow">
 <title>Rating and flagging | Palomino manual</title>
 <meta name="description" content="Picks, rejects, star ratings, color labels, the WASD grip, batch selection, and undo.">
 <link rel="canonical" href="https://palomino-app.com/manual/rating-and-flagging/">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Palomino">
@@ -48,7 +49,13 @@
 
 <nav class="site-nav" aria-label="Site">
   <div class="nav-inner">
-    <a class="brand" href="/"><img src="/assets/app-icon.png" width="30" height="30" alt="Palomino app icon"><span class="wordmark">Palomino<span class="accent">.</span></span><span class="brand-desc">RAW photo culling for Mac</span></a>
+    <a class="brand" href="/" aria-label="Palomino home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/brand/palomino-white.svg">
+        <img class="brand-logo" src="/assets/brand/palomino.svg" width="1060" height="176" alt="Palomino">
+      </picture>
+      <span class="brand-desc">RAW photo culling for Mac</span>
+    </a>
     <a class="btn-nav js-appstore-link" href="https://apps.apple.com/us/app/palomino/id6779869483?mt=12" target="_blank" rel="noopener" data-umami-event="appstore-click">Download</a>
   </div>
 </nav>
@@ -128,7 +135,7 @@
     </div>
 
     <h2>Rating several photos at once</h2>
-    <p>The grid view can select several photos and apply one decision to all of them. While a selection is active, the same keys change their meaning in two ways: they assign the value to every selected photo instead of toggling, and they never auto-advance. See <a href="/manual/viewing-and-filtering/">Viewing and Filtering</a> for how to build a selection with <kbd>⌘</kbd>-click, <kbd>⇧</kbd>-click, and <kbd>⌘A</kbd>.</p>
+    <p>The grid and the filmstrip can select several photos and apply one decision to all of them. While a selection is active, the same keys change their meaning in two ways: they assign the value to every selected photo instead of toggling, and they never auto-advance. See <a href="/manual/viewing-and-filtering/">Viewing and Filtering</a> for how to build a selection with <kbd>⌘</kbd>-click, <kbd>⇧</kbd>-click, and <kbd>⌘A</kbd>.</p>
 
     <h2>Jump to the next unrated photo</h2>
     <p>Press <kbd>N</kbd> to jump to the next unrated photo, meaning a photo with no stars, no pick or reject flag, and no color label. It moves forward through the photos that match your current filters and wraps to the start, so repeated presses walk every unrated photo that is left.</p>
@@ -141,7 +148,7 @@
 
     <h2>Eyes-closed warning</h2>
     <p>Palomino runs face detection in the background and flags photos where a subject's eyes may be closed. A small <code>zzz</code> badge appears on the photo in the filmstrip and the grid, and in the status bar below the photo in the main view, so you can catch a blink before you mark a frame as a keeper.</p>
-    <p>The badge is a hint, not a verdict. When you have looked at a photo and the eyes are fine, press <kbd>Y</kbd>, or choose <strong>Ignore Closed Eyes</strong> from the <strong>Photo</strong> menu, to hide the badge for that photo. The override is saved with the session, and pressing <kbd>Y</kbd> again brings the badge back.</p>
+    <p>Press <kbd>Y</kbd> or choose <strong>Ignore Closed Eyes</strong> from the <strong>Photo</strong> menu to dismiss the warning for this photo. Palomino hides the badge and removes the closed-eyes penalty. In a burst, the rank and crown update immediately. The Score panel shows “Eye warning ignored” and Palomino saves your choice with the session. Press <kbd>Y</kbd> again to restore the warning and its effect on the score.</p>
 
     <p>See <a href="/manual/keyboard-shortcuts/">Keyboard Shortcuts</a> for the full key reference.</p>
 
